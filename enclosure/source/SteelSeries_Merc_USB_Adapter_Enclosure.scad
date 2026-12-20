@@ -1,4 +1,4 @@
-// SteelSeries Merc USB Adapter | Enclosure V7
+// ZBoard / SteelSeries Merc USB Adapter | Enclosure V7
 // Parametric three-piece FDM enclosure for Teensy 4.1, DFR0995 LCD,
 // rotary encoder and CE09241 USB-A breakout.
 //
@@ -6,7 +6,7 @@
 // Main body and bottom cover share Z=0; bottom plate extends below it.
 // Lid is modelled flat for STL export, then rotated for assembly preview.
 //
-// This is a source cleanup of the tested V7 design, not a redesign.
+// This is a source cleanup of the tested design, not a redesign.
 // Validate F6 renders and compare exported STLs before replacing V7.
 
 $fn = 64;
@@ -374,7 +374,7 @@ module top_panel_unrounded() {
 
 
 // ====================================================================
-// FLAT LID AND V7 CHAMFERS
+// FLAT LID AND CHAMFERS
 // ====================================================================
 // Flat-coordinate rounded footprint for lid export.
 module flat_lid_boundary() {
@@ -435,7 +435,7 @@ module flat_lcd_chamfer_cut() {
 }
 
 // Compensate front edge through lid thickness so it becomes vertical in assembly.
-module v7_lid_profile(z_height) {
+module lid_profile(z_height) {
 
     local_depth = depth / cos(angle);
 
@@ -456,24 +456,24 @@ module v7_lid_profile(z_height) {
         ], center = true);
 }
 
-// V7 front profile solid; used as actual geometric boundary, not a preview.
-module v7_front_test() {
+// Front profile solid; used as actual geometric boundary, not a preview.
+module front_profile_solid() {
 
     hull() {
 
         // Lower outline
         linear_extrude(height = 0.01)
-            v7_lid_profile(0);
+            lid_profile(0);
 
         // Upper outline
         translate([0, 0, top_thickness])
             linear_extrude(height = 0.01)
-                v7_lid_profile(top_thickness);
+                lid_profile(top_thickness);
     }
 }
 
 // Single continuous 1 mm bevel follows the corrected front profile.
-module v7_lid_chamfer_cut() {
+module lid_chamfer_cut() {
 
     eps = 0.02;
 
@@ -501,7 +501,7 @@ module v7_lid_chamfer_cut() {
                 top_thickness - lid_chamfer
             ])
                 linear_extrude(height = eps)
-                    v7_lid_profile(
+                    lid_profile(
                         top_thickness - lid_chamfer
                     );
 
@@ -513,13 +513,13 @@ module v7_lid_chamfer_cut() {
             ])
                 linear_extrude(height = eps)
                     offset(delta = -lid_chamfer)
-                        v7_lid_profile(top_thickness);
+                        lid_profile(top_thickness);
         }
     }
 }
 
 // Final printable lid. Preserve this Boolean sequence.
-module v7_flat_top_panel() {
+module flat_top_panel() {
 
     difference() {
 
@@ -533,10 +533,10 @@ module v7_flat_top_panel() {
             // Preserve the rounded external boundary
             flat_lid_boundary();
 
-            // Corrected V7 front profile
+            // Corrected front profile
             union() {
 
-                v7_front_test();
+                front_profile_solid();
 
                 // Preserve underside mounting features
                 translate([-5, -5, -30])
@@ -548,8 +548,8 @@ module v7_flat_top_panel() {
             }
         }
 
-        // Continuous chamfer following V7 geometry
-        v7_lid_chamfer_cut();
+        // Continuous chamfer following geometry
+        lid_chamfer_cut();
 
         // Preserve the working 1 mm LCD chamfer
         flat_lcd_chamfer_cut();
@@ -557,11 +557,11 @@ module v7_flat_top_panel() {
 }
 
 // Assembly-only rotation; top STL remains flat.
-module v7_assembled_lid() {
+module assembled_lid() {
 
     translate([0, 0, lid_z_offset])
         rotate([angle, 0, 0])
-            v7_flat_top_panel();
+            flat_top_panel();
 }
 
 
@@ -906,7 +906,10 @@ if (!debug_mode) {
     if (print_part == "body") {
         main_body();
     } else if (print_part == "top") {
-        v7_flat_top_panel();
+        // Export lid face-down for FDM printing
+        translate([0, depth / cos(angle), top_thickness])
+            rotate([180, 0, 0])
+                flat_top_panel();
     } else if (print_part == "bottom") {
         bottom_cover();
     } else if (print_part == "tab_left") {
@@ -916,12 +919,12 @@ if (!debug_mode) {
     } else if (print_part == "all") {
         if (view_mode == "assembled") {
             color("#35383e") main_body();
-            color("#575c65") v7_assembled_lid();
+            color("#575c65") assembled_lid();
             color("#777b82") bottom_cover();
         } else {
             color("#35383e") main_body();
             translate([0, 0, 65])
-                color("#575c65") v7_assembled_lid();
+                color("#575c65") assembled_lid();
             translate([width + 15, 0, bottom_thickness])
                 color("#777b82") bottom_cover();
             translate([width + 20, depth + 15, 0])
@@ -934,6 +937,6 @@ if (!debug_mode) {
     // Raise lid 0.05 mm to exclude coincident mating faces from F6 test.
     color("red") intersection() {
         main_body();
-        translate([0, 0, 0.05]) v7_assembled_lid();
+        translate([0, 0, 0.05]) assembled_lid();
     }
 }
