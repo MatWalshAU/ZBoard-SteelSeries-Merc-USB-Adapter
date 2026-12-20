@@ -88,8 +88,8 @@ usb_insert_depth = 4.2;
 // print_part: "all", "body", "top", "bottom", "tab_left", "tab_right"
 // view_mode affects only print_part="all".
 // Set debug_mode=true to show only the lid/body interference intersection.
-view_mode = "assembled";
-print_part = "bottom";
+view_mode = "exploded";
+print_part = "all";
 debug_mode = false;
 
 // ---- Derived geometry ----
