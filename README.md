@@ -9,7 +9,7 @@ The Merc plugs into the Teensy's USB Host connection; the Teensy translates its 
 
 *Completed SteelSeries Merc USB compatibility adapter, showing the assembled V7 enclosure with integrated LCD and rotary encoder.*
 
-> **Project status:** The core adapter, display, encoder and enclosure have been built and tested. Firmware is being cleaned up and documented before its repository release. The Zboard button and three original profile buttons are not currently assigned new functions.
+> **Project status:** The core adapter, display, encoder and enclosure have been built and tested. Two firmware variants have been prepared and tested on the Teensy 4.1: keyboard-only and full LCD/encoder. The Zboard button and three original profile buttons are not currently assigned new functions.
 
 ## Why This Project Exists
 
@@ -115,7 +115,12 @@ The LCD integration uses:
 - Adafruit GFX Library
 - Adafruit BusIO
 
-**Firmware source and installation instructions will be added after the current sketch has been cleaned up and prepared for publication.** The verified hardware build is not dependent on the original Z Engine software.
+Two firmware variants are provided:
+
+- **[Merc_Keyboard_Adapter v1.0](firmware/Merc_Keyboard_Adapter/Merc_Keyboard_Adapter.ino):** Keyboard translation, keypad mappings, media controls, LED synchronisation and USB recovery, without LCD or encoder dependencies.
+- **[Merc_Adapter_LCD_Encoder v1.0](firmware/Merc_Adapter_LCD_Encoder/Merc_Adapter_LCD_Encoder.ino):** All keyboard-only functionality plus the LCD connection-status display and rotary encoder input detection.
+
+See the [firmware installation and configuration guide](firmware/README.md) for requirements and upload instructions. Neither variant requires the original Z Engine software.
 
 ## 3D-Printed Enclosure
 
@@ -143,12 +148,12 @@ The enclosure uses M2, M2.5 and M3 heat-set inserts sized for the original build
 
 1. Gather the electronics and enclosure hardware listed above and in the [STL assembly guide](enclosure/stl/README.md).
 2. Wire the Merc USB-A breakout to the Teensy's dedicated USB Host connection.
-3. Wire the LCD and encoder according to the tables above.
-4. Print the five enclosure components using the documented settings.
-5. Install the heat-set inserts, LCD, encoder, Teensy and USB-A breakout.
-6. Route and insulate the wiring, fit the magnets and check polarity.
-7. Test the electronics before bonding the top panel and attaching the magnetic bottom cover.
-8. Install the published firmware when it becomes available in this repository.
+3. For the full variant, wire the LCD and encoder according to the tables above. The keyboard-only variant does not need these components.
+4. Select, compile and upload the appropriate firmware using the [firmware guide](firmware/README.md).
+5. Test keyboard translation, keypad mappings and USB reconnection; for the full variant, also test the LCD and encoder.
+6. Print the five enclosure components using the documented settings if building the full enclosure.
+7. Install the heat-set inserts and mount the electronics, routing and insulating wiring and checking magnet polarity.
+8. Confirm operation and clearances before bonding the top panel and attaching the magnetic bottom cover.
 
 Do not connect or disconnect wiring while powered. Check polarity and ensure exposed connections cannot short against fasteners or other components.
 
