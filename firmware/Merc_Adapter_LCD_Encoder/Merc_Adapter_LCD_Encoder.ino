@@ -1,9 +1,14 @@
 #include <Arduino.h>
 #include <USBHost_t36.h>
 #include <string.h>
-#include <SPI.h>
-#include <Adafruit_GFX.h>
-#include <Adafruit_ST7789.h>
+#include "DisplayMenu.h"
+
+// ============================================================
+// FIRMWARE IDENTIFICATION
+// ============================================================
+
+constexpr char FIRMWARE_NAME[] = "Merc USB Adapter LCD + Encoder";
+constexpr char FIRMWARE_VERSION[] = "1.1";
 
 // ============================================================
 // SERIAL DEBUG CONFIGURATION
@@ -14,44 +19,11 @@
 
 constexpr bool DEBUG_KEYS = false;
 
-// ============================================================
-// LCD CONFIGURATION
-// ============================================================
-
-constexpr uint8_t TFT_CS  = 10;
-constexpr uint8_t TFT_DC  = 8;
-constexpr uint8_t TFT_RST = 9;
-constexpr uint8_t TFT_BL  = 7;
-
-Adafruit_ST7789 tft(TFT_CS, TFT_DC, TFT_RST);
-
-// ============================================================
-// LCD CONNECTION STATUS
-// ============================================================
-
+// HID callback updates this flag; DisplayMenu reads it in loop().
 bool mercConnected = false;
-bool displayedConnectionState = false;
-bool displayStatusInitialized = false;
 
 // ============================================================
-// ROTARY ENCODER CONFIGURATION
-// ============================================================
-
-constexpr uint8_t ENC_S1  = 2;
-constexpr uint8_t ENC_S2  = 3;
-constexpr uint8_t ENC_KEY = 4;
-
-int lastEncoderS1 = HIGH;
-
-bool encoderButtonRaw = HIGH;
-bool encoderButtonStable = HIGH;
-
-uint32_t encoderButtonChangedAt = 0;
-
-constexpr uint32_t ENCODER_DEBOUNCE_MS = 20;
-
-// ============================================================
-// MERC ADAPTER LCD + ENCODER v1.0
+// MERC ADAPTER LCD + ENCODER
 // Teensy 4.1
 //
 // Merc VID: 0x1038
@@ -916,83 +888,6 @@ void processConsumer(
   }
 }
 
-// Draw status only on connection changes, outside USB Host callbacks.
-void updateLCDConnectionStatus() {
-  if (
-    displayStatusInitialized &&
-    mercConnected == displayedConnectionState
-  ) {
-    return;
-  }
-
-  // Clear only the status area
-  tft.fillRect(0, 100, 320, 40, ST77XX_BLACK);
-
-  tft.setTextSize(2);
-  tft.setCursor(10, 105);
-
-  if (mercConnected) {
-    tft.setTextColor(ST77XX_GREEN);
-    tft.print("CONNECTED");
-  }
-  else {
-    tft.setTextColor(ST77XX_RED);
-    tft.print("DISCONNECTED");
-  }
-
-  displayedConnectionState = mercConnected;
-  displayStatusInitialized = true;
-}
-
-// ============================================================
-// ROTARY ENCODER PROCESSING
-// ============================================================
-
-// Nonblocking encoder polling avoids delays in USB Host processing.
-void updateEncoder() {
-  // ----------------------------------------------------------
-  // Rotation
-  // ----------------------------------------------------------
-
-  int currentS1 = digitalRead(ENC_S1);
-
-  if (currentS1 != lastEncoderS1) {
-    if (currentS1 == LOW) {
-      if (digitalRead(ENC_S2) == LOW) {
-        if (DEBUG_KEYS) Serial.println("ENCODER CLOCKWISE");
-      }
-      else {
-        if (DEBUG_KEYS) Serial.println("ENCODER ANTICLOCKWISE");
-      }
-    }
-
-    lastEncoderS1 = currentS1;
-  }
-
-  // ----------------------------------------------------------
-  // Push button with nonblocking debounce
-  // ----------------------------------------------------------
-
-  bool currentButton = digitalRead(ENC_KEY);
-
-  if (currentButton != encoderButtonRaw) {
-    encoderButtonRaw = currentButton;
-    encoderButtonChangedAt = millis();
-  }
-
-  if (
-    millis() - encoderButtonChangedAt >= ENCODER_DEBOUNCE_MS &&
-    encoderButtonStable != encoderButtonRaw
-  ) {
-    encoderButtonStable = encoderButtonRaw;
-
-    if (DEBUG_KEYS) {
-      Serial.println(encoderButtonStable == LOW
-        ? "ENCODER BUTTON PRESSED" : "ENCODER BUTTON RELEASED");
-    }
-  }
-}
-
 // ============================================================
 // HID DRIVER
 // ============================================================
@@ -1362,37 +1257,15 @@ void setup() {
   }
 
   Serial.println();
-  Serial.println("MERC ADAPTER LCD + ENCODER v1.0");
+  Serial.printf(
+    "%s v%s\n",
+    FIRMWARE_NAME,
+    FIRMWARE_VERSION
+  );
   Serial.println("Teensy 4.1");
   Serial.println();
 
-  // Initialise LCD
-  pinMode(TFT_BL, OUTPUT);
-  digitalWrite(TFT_BL, HIGH);
-
-  tft.init(172, 320);
-  tft.setRotation(1);
-
-  tft.fillScreen(ST77XX_BLACK);
-
-  tft.setTextColor(ST77XX_WHITE);
-  tft.setTextSize(2);
-  tft.setCursor(10, 20);
-  tft.println("MERC ADAPTER");
-
-  tft.setTextColor(ST77XX_GREEN);
-  tft.setCursor(10, 60);
-  tft.println("LCD V1");
-
-  // Initialise rotary encoder
-  pinMode(ENC_S1, INPUT_PULLUP);
-  pinMode(ENC_S2, INPUT_PULLUP);
-  pinMode(ENC_KEY, INPUT_PULLUP);
-
-  lastEncoderS1 = digitalRead(ENC_S1);
-
-  encoderButtonRaw = digitalRead(ENC_KEY);
-  encoderButtonStable = encoderButtonRaw;
+  displayMenu.begin(DEBUG_KEYS);
 
   Keyboard.begin();
   Keyboard.releaseAll();
@@ -1408,8 +1281,7 @@ void setup() {
 
 void loop() {
   myusb.Task();
-  updateEncoder();
-  updateLCDConnectionStatus();
+  displayMenu.update(mercConnected, keyboard_leds);
 
   mercProxy.syncLEDs();
 
