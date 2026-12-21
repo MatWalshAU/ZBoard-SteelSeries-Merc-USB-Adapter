@@ -4,7 +4,7 @@ This directory contains two firmware variants for the **Teensy 4.1 SteelSeries M
 
 ## Choose a Version
 
-| Feature | `Merc_Keyboard_Adapter` v1.0 | `Merc_Adapter_LCD_Encoder` v1.0 |
+| Feature | `Merc_Keyboard_Adapter` v1.0 | `Merc_Adapter_LCD_Encoder` v1.1 |
 |---|:---:|:---:|
 | Regular keyboard passthrough | Yes | Yes |
 | All 34 gaming-pad mappings | Yes | Yes |
