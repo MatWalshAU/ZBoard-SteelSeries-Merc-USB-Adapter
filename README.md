@@ -4,28 +4,35 @@ A standalone **Teensy 4.1 USB adapter** that allows the SteelSeries Merc gaming 
 
 The Merc plugs into the Teensy's USB Host connection; the Teensy translates its keyboard and gaming-pad HID reports and presents standard USB keyboard and media controls to Windows. The adapter includes a 1.47-inch status LCD, a rotary encoder and a compact 3D-printed enclosure.
 
+
+![Completed SteelSeries Merc USB adapter](images/Merc_adapter_finished.jpg)
+
+*Completed SteelSeries Merc USB compatibility adapter, showing the assembled V7 enclosure with integrated LCD and rotary encoder.*
+
 > **Project status:** The core adapter, display, encoder and enclosure have been built and tested. Firmware is being cleaned up and documented before its repository release. The Zboard button and three original profile buttons are not currently assigned new functions.
 
 ## Why This Project Exists
+
 The SteelSeries Merc remains a capable gaming keyboard, particularly because of its dedicated gaming keypad. Unfortunately, maintaining its full functionality on modern versions of Windows has become increasingly difficult.
 
 The original Ideazon Z Engine and SteelSeries software rely on legacy drivers that can encounter compatibility problems with modern Windows security requirements.
 
 There are two significant challenges:
 
-- Windows driver security: Modern Windows versions enforce kernel-mode driver signing requirements. Features such as Memory Integrity (Hypervisor-Protected Code Integrity, or HVCI) and the Microsoft Vulnerable Driver Blocklist can also prevent older or incompatible drivers from loading. These protections are important for system security, but can make maintaining legacy hardware difficult.
+- **Windows driver security:** Modern Windows versions enforce kernel-mode driver signing requirements. Features such as Memory Integrity (Hypervisor-Protected Code Integrity, or HVCI) and the Microsoft Vulnerable Driver Blocklist can also prevent older or incompatible drivers from loading. These protections are important for system security, but can make maintaining legacy hardware difficult.
 
-- Game anti-cheat compatibility: Some workarounds for legacy drivers involve enabling Windows Test Signing Mode or relaxing driver signature enforcement. These configurations can conflict with kernel-level anti-cheat systems, including Riot Vanguard and Easy Anti-Cheat, which may refuse to run when certain Windows security protections are disabled.
+- **Game anti-cheat compatibility:** Some workarounds for legacy drivers involve enabling Windows Test Signing Mode or relaxing driver signature enforcement. These configurations can conflict with kernel-level anti-cheat systems, including Riot Vanguard and Easy Anti-Cheat, which may refuse to run when certain Windows security protections are disabled.
 
 For a keyboard primarily used for gaming, having to choose between full keyboard functionality and compatibility with modern games is far from ideal.
 
-The goal of this project is to eliminate that dependency on legacy Windows drivers entirely.
+**The goal of this project is to eliminate that dependency on legacy Windows drivers entirely.**
 
 Rather than modifying Windows security settings, a dedicated Teensy 4.1 acts as a USB intermediary. It interprets the Merc's original keyboard and gaming-pad inputs and presents them to Windows using standard USB HID interfaces.
 
 This approach allows the Merc to retain its distinctive gaming functionality without requiring Z Engine, legacy kernel drivers or Windows Test Signing Mode.
 
 The project also explores whether this functionality can be provided in a compact, purpose-built device with a status display and a 3D-printed enclosure.
+
 ## Features
 
 - Regular keyboard passthrough and translation of all **34 gaming-pad keys**.
@@ -120,6 +127,17 @@ It consists of five printed parts: Body, Top, Bottom, and left/right Teensy reta
 - [Editable OpenSCAD source and export instructions](enclosure/source/README.md)
 
 The enclosure uses M2, M2.5 and M3 heat-set inserts sized for the original build. Other fasteners can be accommodated by editing the OpenSCAD source. Refer to the enclosure documentation for exact dimensions and quantities.
+
+
+### Hardware photographs
+
+![Rear USB connections](images/Merc_adapter_rear.jpg)
+
+*Rear view of the completed adapter, showing the USB-A connection for the Merc keyboard and Micro-USB connection to Windows.*
+
+![Internal mounted electronics](images/Merc_adapter_internal_mounted.jpg)
+
+*Internal assembly showing the Teensy 4.1, LCD, rotary encoder and USB-A breakout installed in their respective enclosure mounts.*
 
 ## Build Overview
 
