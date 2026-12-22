@@ -2,13 +2,15 @@
 #include <USBHost_t36.h>
 #include <string.h>
 #include "DisplayMenu.h"
+#include "ProfileManager.h"
+#include "ProfileDiagnostics.h"
 
 // ============================================================
 // FIRMWARE IDENTIFICATION
 // ============================================================
 
 constexpr char FIRMWARE_NAME[] = "Merc USB Adapter LCD + Encoder";
-constexpr char FIRMWARE_VERSION[] = "1.1";
+constexpr char FIRMWARE_VERSION[] = "1.2";
 
 // ============================================================
 // SERIAL DEBUG CONFIGURATION
@@ -89,59 +91,7 @@ constexpr uint16_t MERC_PID = 0x0210;
 constexpr uint16_t STAR_CONSUMER_USAGE = 0x0194;
 constexpr uint16_t STAR_MEDIA_CODE = 0xE594;
 
-// ============================================================
-// GAMING KEYBOARD MAPPING
-// The Merc uses separate Keyboard and Consumer Control HID collections.
-// Their inputs are combined into deduplicated Windows keyboard reports.
-// ============================================================
-
-struct KeyMapping {
-  uint8_t input;
-  uint8_t output;
-  uint8_t modifier;
-  const char *name;
-};
-
-const KeyMapping gamingKeys[] = {
-
-  // Gaming number row
-  {0x59, 0x1E, 0, "G_1"},
-  {0x5A, 0x1F, 0, "G_2"},
-  {0x5B, 0x20, 0, "G_3"},
-  {0x5C, 0x21, 0, "G_4"},
-  {0x5D, 0x22, 0, "G_5"},
-  {0x5E, 0x23, 0, "G_6"},
-  {0x5F, 0x24, 0, "G_7"},
-  {0x60, 0x25, 0, "G_8"},
-  {0x61, 0x26, 0, "G_9"},
-  {0x62, 0x27, 0, "G_10"},
-  {0x57, 0x2D, 0, "G_11"},
-
-  // Special gaming keys
-  {0x76, 0x76, 0, "G_Q_LOAD"},
-  {0x46, 0x46, 0, "G_PRT_SCR"},
-  {0x79, 0x79, 0, "G_Q_SAVE"},
-  {0x77, 0x39, 0, "G_CAPS"},
-
-  // Gaming modifiers
-  {0x54, 0, MOD_LSHIFT, "G_L_SHIFT"},
-  {0x63, 0, MOD_LCTRL,  "G_L_CTRL"},
-
-  // Gaming letters
-  {0x6B, 0x17, 0, "G_T"},
-  {0x67, 0x09, 0, "G_F"},
-  {0x6C, 0x0A, 0, "G_G"},
-  {0x6D, 0x19, 0, "G_V"},
-  {0x6E, 0x05, 0, "G_B"},
-  {0x74, 0x13, 0, "G_P"},
-  {0x6F, 0x06, 0, "G_C"},
-
-  // Space
-  {0x55, 0x2C, 0, "G_SPACE"}
-};
-
-constexpr size_t GAMING_KEY_COUNT =
-  sizeof(gamingKeys) / sizeof(gamingKeys[0]);
+#include "DefaultProfile.h"
 
 // ============================================================
 // NUMERIC KEYPAD MAPPING
@@ -185,41 +135,15 @@ const KeypadMapping keypadKeys[] = {
 constexpr size_t KEYPAD_COUNT =
   sizeof(keypadKeys) / sizeof(keypadKeys[0]);
 
-// ============================================================
-// CONSUMER CONTROL GAMING MAPPING
-// ============================================================
-
-struct ConsumerMapping {
-  uint16_t input;
-  uint8_t output;
-  uint8_t modifier;
-  const char *name;
-  bool pressed;
-
-  // Output selected at keydown.
-  // Remains unchanged until keyup.
-  uint8_t activeOutput;
-  uint8_t activeModifier;
+// Consumer Control mapping data is in DefaultProfile.h.
+// Runtime state is deliberately separate from protected default definitions.
+struct ConsumerRuntimeState {
+  bool pressed = false;
+  uint8_t activeOutput = 0;
+  uint8_t activeModifier = 0;
 };
+ConsumerRuntimeState consumerState[CONSUMER_COUNT] = {};
 
-ConsumerMapping consumerKeys[] = {
-
-  {0x0227, 0x14, 0, "G_Q", false, 0, 0},
-  {0x0223, 0x1A, 0, "G_W", false, 0, 0},
-  {0x0221, 0x08, 0, "G_E", false, 0, 0},
-  {0x0224, 0x04, 0, "G_A", false, 0, 0},
-  {0x0226, 0x16, 0, "G_S", false, 0, 0},
-  {0x0225, 0x07, 0, "G_D", false, 0, 0},
-  {0x022A, 0x15, 0, "G_R", false, 0, 0},
-  {0x0192, 0x2B, 0, "G_TAB", false, 0, 0},
-  {0x018A, 0, MOD_LALT, "G_L_ALT", false, 0, 0},
-
-  // Merc keypad * / Local Machine Browser
-  {0x0194, 0, 0, "K_NUMPAD_STAR", false, 0, 0}
-};
-
-constexpr size_t CONSUMER_COUNT =
-  sizeof(consumerKeys) / sizeof(consumerKeys[0]);
 
 // ============================================================
 // KEYBOARD INPUT STATE
@@ -404,6 +328,10 @@ void selectKeyboardOutput(
   if (gaming != nullptr) {
     output = gaming->output;
     modifier = gaming->modifier;
+    // Only mapped gaming-pad keyboard usages can be overridden.
+    // Ordinary keyboard passthrough and keypad priority remain unchanged.
+    // The chosen output is latched by updateKeyboardState() at keydown.
+    profileManager.lookupOverride(0x07, input, output, modifier);
     return;
   }
 
@@ -452,24 +380,26 @@ void rebuildOutput() {
     }
   }
 
-  // ----------------------------------------------------------
-  // Consumer Control interface
-  // ----------------------------------------------------------
-
+// ----------------------------------------------------------
+// Consumer Control interface
+// ----------------------------------------------------------
   for (size_t i = 0; i < CONSUMER_COUNT; i++) {
-
-    if (!consumerKeys[i].pressed) {
+    if (!consumerState[i].pressed) {
       continue;
     }
 
-    if (consumerKeys[i].activeModifier != 0) {
-      newModifiers |= consumerKeys[i].activeModifier;
+    // Apply any modifiers associated with this mapping.
+    if (consumerState[i].activeModifier != 0) {
+      newModifiers |= consumerState[i].activeModifier;
     }
-    else {
+
+    // Also apply the output key, if one is defined.
+    // This supports key + modifier combinations.
+    if (consumerState[i].activeOutput != 0) {
       addOutputKey(
         newKeys,
         count,
-        consumerKeys[i].activeOutput
+        consumerState[i].activeOutput
       );
     }
   }
@@ -783,17 +713,18 @@ void processConsumer(
 
   for (size_t i = 0; i < CONSUMER_COUNT; i++) {
 
-    ConsumerMapping &key = consumerKeys[i];
+    const ConsumerMapping &key = consumerKeys[i];
+    ConsumerRuntimeState &state = consumerState[i];
 
     if (key.input != usage) {
       continue;
     }
 
-    if (key.pressed == pressed) {
+    if (state.pressed == pressed) {
       return;
     }
 
-    key.pressed = pressed;
+    state.pressed = pressed;
 
     printInputEvent(
       key.name,
@@ -813,8 +744,8 @@ void processConsumer(
         if (numLockOn) {
 
           // Standard numeric keypad Multiply
-          key.activeOutput = 0x55;
-          key.activeModifier = 0;
+          state.activeOutput = 0x55;
+          state.activeModifier = 0;
 
           if (DEBUG_KEYS) {
             Serial.println(
@@ -827,8 +758,8 @@ void processConsumer(
         else {
 
           // Original Local Machine Browser function
-          key.activeOutput = 0;
-          key.activeModifier = 0;
+          state.activeOutput = 0;
+          state.activeModifier = 0;
 
           Keyboard.set_media(STAR_MEDIA_CODE);
           starMediaActive = true;
@@ -855,8 +786,8 @@ void processConsumer(
           }
         }
 
-        key.activeOutput = 0;
-        key.activeModifier = 0;
+        state.activeOutput = 0;
+        state.activeModifier = 0;
 
         rebuildOutput();
       }
@@ -870,13 +801,18 @@ void processConsumer(
 
     if (pressed) {
 
-      key.activeOutput = key.output;
-      key.activeModifier = key.modifier;
+      // Latch the selected mapping at keydown. A profile change while
+      // this key is held does not alter its output until keyup.
+      state.activeOutput = key.output;
+      state.activeModifier = key.modifier;
+      profileManager.lookupOverride(0x0C, usage,
+                                    state.activeOutput,
+                                    state.activeModifier);
     }
     else {
 
-      key.activeOutput = 0;
-      key.activeModifier = 0;
+      state.activeOutput = 0;
+      state.activeModifier = 0;
     }
 
     rebuildOutput();
@@ -1207,9 +1143,9 @@ if (topusage == 0x00010006) {
 
     for (size_t i = 0; i < CONSUMER_COUNT; i++) {
 
-      consumerKeys[i].pressed = false;
-      consumerKeys[i].activeOutput = 0;
-      consumerKeys[i].activeModifier = 0;
+      consumerState[i].pressed = false;
+      consumerState[i].activeOutput = 0;
+      consumerState[i].activeModifier = 0;
     }
 
     if (starMediaActive) {
@@ -1264,8 +1200,9 @@ void setup() {
   );
   Serial.println("Teensy 4.1");
   Serial.println();
+  printProfileValidation();
 
-  displayMenu.begin(DEBUG_KEYS);
+  displayMenu.begin(DEBUG_KEYS, FIRMWARE_VERSION);
 
   Keyboard.begin();
   Keyboard.releaseAll();
