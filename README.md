@@ -97,9 +97,13 @@ See the [firmware guide](firmware/README.md) for installation, wiring, menu oper
 
 ### LCD menu photographs
 
-<!-- Add tested photographs after they are placed in the images/ directory. -->
+The v1.2 LCD provides a Status view, a scrollable profile list and clear validation warnings.
 
-The LCD has Status, Details and Profiles views. Invalid profiles appear with a red background and cannot be activated.
+| Status | Profile selection | Invalid profile |
+|---|---|---|
+| <a href="images/lcd_status_defaults.jpg"><img src="images/lcd_status_defaults.jpg" alt="Status screen with Default active" width="220"></a> | <a href="images/lcd_profiles_scrolled.jpg"><img src="images/lcd_profiles_scrolled.jpg" alt="Profile list with FPS Gaming selected" width="220"></a> | <a href="images/lcd_profile_invalid.jpg"><img src="images/lcd_profile_invalid.jpg" alt="FPS Gaming invalid profile shown in red" width="220"></a> |
+
+Yellow indicates the current selection, green and an asterisk identify the active profile, and red identifies a profile that cannot be activated. See the [LCD menu walkthrough](firmware/Merc_Adapter_LCD_Encoder/README.md) for all nine screenshots.
 
 ## 3D-Printed Enclosure
 
