@@ -195,4 +195,4 @@ The editor should generate **only** the `Profiles.h` custom definitions, leaving
 - Export valid C++ arrays with computed `overrideCount` and `CUSTOM_PROFILE_COUNT`.
 - Preview what each profile changes and warn that compiling/uploading is required.
 
-**Compatibility note:** This documents the current Stage 11 firmware interface, not a frozen long-term schema. If the editor is developed later, version its export format explicitly so future firmware changes can be detected.
+**Compatibility note:** This documents the current Stage firmware interface, not a frozen long-term schema. If the editor is developed later, version its export format explicitly so future firmware changes can be detected.
