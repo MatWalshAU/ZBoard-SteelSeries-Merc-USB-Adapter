@@ -1,8 +1,10 @@
 # Merc USB Adapter: Compile-time Profile Format
 
-**Reference:** Verified profile architecture (December 2026)  
-**Applies to:** `Merc_Adapter_LCD_Encoder` firmware  
-**Purpose:** A practical reference for editing `Profiles.h` and for a future profile generator.
+**Version:** Firmware v1.2  
+**Applies to:** `Merc_Adapter_LCD_Encoder` (LCD/encoder variant only)  
+**Purpose:** Configuration reference for `Profiles.h` and a future profile generator.
+
+> **Compatibility:** This guide describes the v1.2 LCD/encoder firmware. The keyboard-only v1.0 variant does not include the profile manager or LCD menus.
 
 ## Overview
 
@@ -12,7 +14,7 @@ Profiles are compiled into the Teensy 4.1 firmware. They are **not** loaded from
 - Custom profiles are listed in `Profiles.h`. Each can override selected gaming-pad inputs and inherits Default for everything else.
 - `ProfileManager.h/.cpp` validates and selects profiles; `DisplayMenu.h/.cpp` presents them.
 - The main `.ino` handles HID input, output, key press/release tracking, keypad behaviour, media and connection recovery.
-- The original keypad star/Explorer behaviour and Num Lock-dependent slash behaviour remain core firmware functions, not general-purpose profile overrides at this stage.
+- The original keypad star/Explorer behaviour and Num Lock-dependent slash behaviour remain core firmware functions, not general-purpose profile overrides in v1.2.
 
 ## Data structures
 
@@ -46,30 +48,48 @@ A mapping row has the form:
 
 The Consumer Control source page is used for nine gaming-pad inputs, but the remapped destination is still a standard keyboard usage. Consumer media actions are not currently supported as arbitrary profile destinations.
 
-## Worked profile example
+## Release configuration (`Profiles.h`)
+
+The v1.2 release includes four named example profiles, **without any custom overrides**. Each inherits all original Default mappings. This makes the firmware safe to try without unexpectedly changing gaming keys.
 
 ```cpp
 #pragma once
 #include "ProfileManager.h"
 
-static const ProfileOverride fpsOverrides[] = {
-  {0x0C, 0x0223, 0x52, 0x00}, // Gaming W -> Up Arrow
-  {0x07, 0x006B, 0x16, 0x03}  // Gaming T -> Ctrl+Shift+S
-};
-
 static const ProfileDefinition customProfiles[] = {
-  {"FPS Gaming", fpsOverrides,
-   sizeof(fpsOverrides) / sizeof(fpsOverrides[0])},
-  {"MMORPG", nullptr, 0},
-  {"Strategy", nullptr, 0},
-  {"Racing", nullptr, 0}
+  {"FPS Gaming", nullptr, 0},
+  {"MMORPG",    nullptr, 0},
+  {"Strategy",  nullptr, 0},
+  {"Racing",    nullptr, 0}
 };
 
 static constexpr size_t CUSTOM_PROFILE_COUNT =
     sizeof(customProfiles) / sizeof(customProfiles[0]);
 ```
 
-A profile with `nullptr, 0` is valid and inherits every Default mapping. Add or remove custom profile entries as needed. The LCD list includes a final **Back** row automatically and scrolls when necessary.
+## Example: add custom overrides
+
+To change **Gaming W** to **Up Arrow** and **Gaming T** to **Ctrl+Shift+S** in FPS Gaming, add this table above `customProfiles`:
+
+```cpp
+static const ProfileOverride fpsOverrides[] = {
+  {0x0C, 0x0223, 0x52, 0x00}, // Gaming W -> Up Arrow
+  {0x07, 0x006B, 0x16, 0x03}  // Gaming T -> Ctrl+Shift+S
+};
+```
+
+Then replace only the FPS Gaming entry in `customProfiles` with:
+
+```cpp
+{"FPS Gaming", fpsOverrides,
+ sizeof(fpsOverrides) / sizeof(fpsOverrides[0])},
+```
+
+These mappings were hardware-tested during development but are **examples, not enabled in the release configuration**. Keep all other profile entries and the `CUSTOM_PROFILE_COUNT` calculation unchanged.
+
+A profile with `nullptr, 0` is valid and inherits every Default mapping. Add or remove custom profile entries as needed, then recompile and upload. The LCD list includes a final **Back** row automatically and scrolls when necessary.
+
+**Variable does not mean unlimited:** Profile count is derived from the array rather than fixed at two, but flash/RAM capacity, validation time, readable LCD navigation and the compiled firmware remain practical limits. Each custom profile currently permits at most **34 overrides**. There is no tested maximum total number of profiles; increase counts gradually and test on the actual hardware.
 
 ## All 34 supported gaming-pad sources
 
@@ -134,7 +154,7 @@ Common USB HID keyboard destinations:
 | Down Arrow | `0x51` |
 | Up Arrow | `0x52` |
 
-Current validator accepts destination keyboard usages from **`0x04` to `0xA4`**, or `0` when a nonzero modifier is specified. This is a broad numeric range check, **not** an exhaustive guarantee that every value in the range is a meaningful, supported key on Windows. A future editor should use an explicit destination allowlist.
+Current validator accepts destination keyboard usages from **`0x04` to `0xA4`**, or `0` when a nonzero modifier is specified. This is only a **numeric range check**. It does not prove every value in the range is a defined USB HID keyboard usage or that Windows and the Teensy keyboard output will handle it as intended. For example, reserved or unsupported usages may still pass validation. A future editor should use an explicit, tested destination allowlist rather than offering every number in that range.
 
 ## Modifier masks
 
@@ -149,7 +169,7 @@ Current validator accepts destination keyboard usages from **`0x04` to `0xA4`**,
 | Right Alt | `0x40` |
 | Right GUI / Windows | `0x80` |
 
-Examples: Ctrl+Shift = `0x03`; Ctrl+Alt = `0x05`; Ctrl+Shift+Alt = `0x07`. Stage 11 verified both Shift+Y and Ctrl+Shift+S, including modifier release. Not every possible combination has been hardware-tested.
+Examples: Ctrl+Shift = `0x03`; Ctrl+Alt = `0x05`; Ctrl+Shift+Alt = `0x07`. Both Shift+Y and Ctrl+Shift+S were hardware-tested, including modifier release. Not every possible combination has been hardware-tested.
 
 ## Validation and fallback
 
@@ -157,7 +177,7 @@ Examples: Ctrl+Shift = `0x03`; Ctrl+Alt = `0x05`; Ctrl+Shift+Alt = `0x07`. Stage
 
 1. Invalid profile index.
 2. Missing/empty name or name longer than **14 characters**.
-3. Missing mapping table when `overrideCount` is nonzero, or more than **34** overrides.
+3. Missing mapping table when `overrideCount` is nonzero, or more than **34 overrides in one custom profile**.
 4. Input usages not in the supported 34 gaming-pad source list.
 5. Destination outside the supported keyboard range, or a row with both output and modifier set to zero.
 6. Duplicate source pairs **within one profile** (same page and usage).
@@ -166,13 +186,15 @@ Valid output-plus-modifier combinations and modifier-only outputs are accepted. 
 
 **Limits and caveats:**
 
-- Names longer than 14 characters are rejected by current validation, even if the LCD could render part of them.
+- Names longer than 14 characters are rejected by current validation, even if the LCD could render part of them. A long name may overflow on the LCD before activation is attempted.
 - A source usage is identified by the pair `(usagePage, inputUsage)`; the two HID collections must not be merged by usage number alone.
 - Remapping currently applies to the gaming pad only, not the entire keyboard.
 - Mapping output is latched on keydown so a held key does not change output halfway through a profile switch. Test release behaviour whenever adding new mapping types.
-- Profiles reset to Default when firmware restarts; persistent selection is not part of this format.
+- The active profile starts as Default on firmware restart; remembering the last selected profile is not part of this implementation.
 - Custom mappings inherit original keypad, star, slash, media and LED functionality unless future firmware explicitly extends their configurability.
 - The profile table is C++ compiled into firmware. It is not JSON, CSV, or a file parsed on the Teensy.
+- Source validation checks the known 34 gaming-pad usages. It does not currently check every possible output key for semantic correctness, nor does it validate interactions between different overrides beyond duplicate sources.
+- The keyboard-only firmware variant does not automatically gain profile support from this document. It would need the relevant profile manager integration.
 
 ## Editing and testing workflow
 
@@ -195,4 +217,4 @@ The editor should generate **only** the `Profiles.h` custom definitions, leaving
 - Export valid C++ arrays with computed `overrideCount` and `CUSTOM_PROFILE_COUNT`.
 - Preview what each profile changes and warn that compiling/uploading is required.
 
-**Compatibility note:** This documents the current Stage firmware interface, not a frozen long-term schema. If the editor is developed later, version its export format explicitly so future firmware changes can be detected.
+**Compatibility note:** This documents the v1.2 profile interface, not a promise of an unchanged format in future firmware. A future graphical editor should identify the firmware version it targets and version its export format.
