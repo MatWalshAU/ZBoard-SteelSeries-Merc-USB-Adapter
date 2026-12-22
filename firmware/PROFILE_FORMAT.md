@@ -1,6 +1,6 @@
 # Merc USB Adapter: Compile-time Profile Format
 
-**Reference:** Verified Stage 11 profile architecture (December 2026)  
+**Reference:** Verified profile architecture (December 2026)  
 **Applies to:** `Merc_Adapter_LCD_Encoder` firmware  
 **Purpose:** A practical reference for editing `Profiles.h` and for a future profile generator.
 
