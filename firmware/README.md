@@ -104,6 +104,18 @@ Rotate the encoder to navigate; press it to enter a menu, select a profile and c
 
 Invalid profiles are shown with a **red background** and cannot be activated. Serial validation diagnostics identify the error at startup.
 
+### LCD menu examples
+
+| Status | Details | Profile list |
+|---|---|---|
+| <a href="../images/lcd_status_defaults.jpg"><img src="../images/lcd_status_defaults.jpg" alt="Status showing Default active" width="220"></a> | <a href="../images/lcd_details.jpg"><img src="../images/lcd_details.jpg" alt="Details showing Teensy 4.1 and firmware v1.2" width="220"></a> | <a href="../images/lcd_profiles_defaults.jpg"><img src="../images/lcd_profiles_defaults.jpg" alt="Profile list with Default active" width="220"></a> |
+
+| Scrolled selection | Activate | Invalid profile |
+|---|---|---|
+| <a href="../images/lcd_profiles_scrolled.jpg"><img src="../images/lcd_profiles_scrolled.jpg" alt="FPS Gaming selected in profile list" width="220"></a> | <a href="../images/lcd_profile_activate.jpg"><img src="../images/lcd_profile_activate.jpg" alt="FPS Gaming Activate option selected" width="220"></a> | <a href="../images/lcd_profile_invalid.jpg"><img src="../images/lcd_profile_invalid.jpg" alt="Invalid FPS Gaming highlighted red" width="220"></a> |
+
+Yellow highlights the selected item; the green asterisk marks the **active** profile, which may differ from the selected item. Red marks an invalid profile. For the complete nine-image walkthrough, see the [LCD/encoder firmware README](Merc_Adapter_LCD_Encoder/README.md).
+
 ## Custom Profiles (v1.2)
 
 The protected **Default** profile retains the original Merc mappings. Custom profiles are defined in `Merc_Adapter_LCD_Encoder/Profiles.h` and inherit Default mappings unless an explicit override is configured. The release example profiles are **FPS Gaming**, **MMORPG**, **Strategy** and **Racing**, all with no overrides by default.
