@@ -6,6 +6,19 @@
 
 > **Compatibility:** This guide describes the v1.2 LCD/encoder firmware. The keyboard-only v1.0 variant does not include the profile manager or LCD menus.
 
+### Keyboard Revision Compatibility
+
+The 34 gaming-pad HID mappings documented here were obtained
+from an original Ideazon Merc keyboard.
+
+The mappings have not been independently verified against the
+later SteelSeries-branded Merc.
+
+Other keyboard revisions may report different HID usages or
+USB identifiers. The mapping reference should therefore be
+treated as specific to the tested original Ideazon Merc until
+additional revisions have been verified.
+
 ## Overview
 
 Profiles are compiled into the Teensy 4.1 firmware. They are **not** loaded from an SD card or changed by an external application at runtime. The LCD lets you activate a profile already compiled into the firmware.
