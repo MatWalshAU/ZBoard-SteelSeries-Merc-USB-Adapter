@@ -132,6 +132,12 @@ For the complete mapping reference, profile examples and validation rules, see *
 
 ## Known Limitations
 
+- **Keyboard revision compatibility:** Firmware development and
+  testing were performed exclusively with an original Ideazon Merc
+  keyboard (VID `0x1038`, PID `0x0210`). Compatibility with later
+  SteelSeries-branded Merc keyboards has not been verified.
+  Different USB identifiers or HID mappings may require firmware
+  changes.
 - The Merc's physical keyboard matrix can generate ErrorRollOver for some key combinations; firmware cannot remove this limitation.
 - Output uses a standard six-key report, not NKRO.
 - Independent simultaneous media outputs are not fully supported; the special `*` function shares Consumer Control output with media keys.
