@@ -2,6 +2,11 @@
 
 This is the **Teensy 4.1 LCD/encoder firmware** for the SteelSeries Merc USB compatibility adapter. It includes the verified keyboard translation features and adds menu-driven profile selection.
 
+> **Compatibility note:** This firmware has been tested with an
+> original Ideazon Merc keyboard (VID `0x1038`, PID `0x0210`).
+> Compatibility with later SteelSeries-branded versions has not
+> yet been verified. See the main project README for details.
+
 ## Features
 
 - Regular keyboard passthrough, all 34 gaming-pad mappings, Num Lock keypad behaviour and media controls.
