@@ -9,6 +9,31 @@ The Merc connects to the Teensy's dedicated USB Host interface. The Teensy trans
 _Completed adapter with the V7 printed enclosure, LCD and rotary encoder._
 
 **Project status:** The keyboard-only firmware v1.0 and LCD/encoder firmware v1.2 have been tested on a Teensy 4.1. The Zboard button and three original profile buttons are not assigned new functions.
+### Keyboard Compatibility
+
+**Important:** This project was developed and tested exclusively
+using an original Ideazon Merc keyboard, manufactured before the
+SteelSeries-branded version.
+
+All USB HID analysis, device identification, key mappings and
+functional testing were performed using this original keyboard.
+
+The tested keyboard reports:
+
+- Vendor ID (VID): `0x1038`
+- Product ID (PID): `0x0210`
+
+I have not tested the adapter with the later SteelSeries-branded
+Merc keyboard and cannot currently confirm whether its USB
+identifiers, HID reports or gaming-pad mappings are identical.
+
+If differences exist, adapting the firmware should be relatively
+straightforward, but compatibility with other revisions is not
+currently guaranteed.
+
+Feedback from owners of SteelSeries-branded Merc keyboards is
+welcome, particularly USB device identifiers and any differences
+in key behaviour.
 
 ## Why This Project Exists
 
