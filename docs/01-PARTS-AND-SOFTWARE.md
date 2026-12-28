@@ -16,7 +16,8 @@ This is the shopping and preparation checklist for building the USB adapter that
 | 1 | **Core Electronics CE09436** rotary encoder module | Navigates the LCD menus | Includes a push-button function. Any similar rotary encoder should work. |
 | 1 | **USB-A female breakout / socket** | Connects the Merc keyboard to the Teensy's USB Host interface | **Exact breakout model and pin arrangement to confirm against build photos.** |
 | As needed | Insulated hookup wire | Connects the modules | Short, flexible wire is easier to route inside the case. I used 30AWG, 6 different colours.|
-| As needed | Suitable USB cables | Connects the Teensy to the PC and the Merc to the adapter | Check connector types on your actual parts. This cable gets cut so we have insulated twisted USB cable. |
+| As needed | Suitable USB cables | Connects the Teensy to the PC, standard Teensy 4.1 is Micro USB | Check connector types on your actual parts. Most likely USB-A to Micro USB |
+| As needed | Spare USB2 cable | Used for joining female breakout to Teensy | This cable gets cut so we have insulated twisted USB cable for soldering the Teensy to the USB-A female breakout|. 
 
 **Before ordering:** The Teensy 4.1's USB Host connection is separate from its normal USB connection to the PC. The host breakout must be wired to the correct host pads/pins. Do not connect it to arbitrary USB or power pins.
 
