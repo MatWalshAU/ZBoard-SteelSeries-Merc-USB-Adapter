@@ -3,21 +3,21 @@
 **Merc USB Adapter: Beginner Build Guide**  
 **Draft for review**
 
-This is the shopping and preparation checklist for building the USB adapter that lets an **original Ideazon Merc** keyboard work with modern Windows systems without the original Z Engine driver. It covers the full version with the LCD and rotary encoder. A simpler keyboard-only firmware variant is also available.
-
-> **Compatibility:** The adapter and its mappings have been tested with the original Ideazon Merc (`VID 0x1038`, `PID 0x0210`). Compatibility with later SteelSeries-branded versions, including the Merc Stealth (`PID 0x0510`), has not yet been verified.
+This is the shopping and preparation checklist for building the Merc USB adapter for modern Windows systems without the original Z Engine driver. It covers the full version with the LCD and rotary encoder. A simpler keyboard-only firmware variant is also available.
 
 ## 1. Main electronic parts
 
 | Qty | Part | Purpose | Notes |
 |---|---|---|---|
-| 1 | **Teensy 4.1** development board | Runs the adapter firmware | Use a genuine or known-compatible board. The non-network version is perfect as network is not used. |
-| 1 | **DFRobot DFR0995** 1.47-inch LCD module | Displays status and profile menus | Used in the tested LCD/encoder build. Many LCD options are available if you know how to update the visual display for them but this model and resolution are in the base build.|
-| 1 | **Core Electronics CE09436** rotary encoder module | Navigates the LCD menus | Includes a push-button function. Any similar rotary encoder should work. |
+| 1 | **Teensy 4.1** development board | Runs the adapter firmware | The version **without Ethernet/network hardware** is suitable; no network connection is required. Other boards would require firmware and wiring changes. |
+| 1 | **DFRobot DFR0995** 1.47-inch LCD module, or a compatible alternative | Displays status and profile menus | This is the model used in the project, **not the only possible display**. An alternative needs compatible interface, controller, voltage, resolution and firmware support; it may require code or wiring changes. |
+| 1 | **Core Electronics CE09436** rotary encoder module, or a similar encoder | Navigates the LCD menus | A comparable incremental quadrature encoder **with push-button** should be suitable if its electrical connections and signal levels match. Pinout, direction or debounce behaviour may require adjustment. |
 | 1 | **USB-A female breakout / socket** | Connects the Merc keyboard to the Teensy's USB Host interface | **Exact breakout model and pin arrangement to confirm against build photos.** |
-| As needed | Insulated hookup wire | Connects the modules | Short, flexible wire is easier to route inside the case. I used 30AWG, 6 different colours.|
-| As needed | Suitable USB cables | Connects the Teensy to the PC, standard Teensy 4.1 is Micro USB | Check connector types on your actual parts. Most likely USB-A to Micro USB |
-| As needed | Spare USB2 cable | Used for joining female breakout to Teensy | This cable gets cut so we have insulated twisted USB cable for soldering the Teensy to the USB-A female breakout|. 
+| As needed | Insulated hookup wire | Connects the modules | Short, flexible wire is easier to route inside the case. |
+| 1 | **USB-A to Micro-USB data cable** | Connects the Teensy 4.1 to the PC | Teensy 4.1 uses Micro-USB. Use a data-capable cable, not a charge-only cable. If using a different board, check its connector. |
+| 1 | **Spare USB cable to cut and prepare** | Wires the Teensy USB Host connection to the USB-A female breakout | Choose a cable with suitable conductors for USB power, ground and data; cut one end for wiring. Verify conductors rather than relying on wire colours. This cable is separate from the PC connection cable. |
+
+**Alternative modules:** The DFR0995 LCD and CE09436 encoder are the known build references. Similar parts may work, but they have **not automatically been tested** with this firmware. Beginners will have the easiest build using the listed models.
 
 **Before ordering:** The Teensy 4.1's USB Host connection is separate from its normal USB connection to the PC. The host breakout must be wired to the correct host pads/pins. Do not connect it to arbitrary USB or power pins.
 
