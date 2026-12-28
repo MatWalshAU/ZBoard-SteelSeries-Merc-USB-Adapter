@@ -11,9 +11,9 @@ This is the shopping and preparation checklist for building the USB adapter that
 
 | Qty | Part | Purpose | Notes |
 |---|---|---|---|
-| 1 | **Teensy 4.1** development board | Runs the adapter firmware | Use a genuine or known-compatible board. |
-| 1 | **DFRobot DFR0995** 1.47-inch LCD module | Displays status and profile menus | Used in the tested LCD/encoder build. |
-| 1 | **Core Electronics CE09436** rotary encoder module | Navigates the LCD menus | Includes a push-button function. |
+| 1 | **Teensy 4.1** development board | Runs the adapter firmware | Use a genuine or known-compatible board. The non-network version is perfect as network is not used. |
+| 1 | **DFRobot DFR0995** 1.47-inch LCD module | Displays status and profile menus | Used in the tested LCD/encoder build. Many LCD options are available if you know how to update the visual display for them but this model and resolution are in the base build.|
+| 1 | **Core Electronics CE09436** rotary encoder module | Navigates the LCD menus | Includes a push-button function. Any similar rotary encoder should work. |
 | 1 | **USB-A female breakout / socket** | Connects the Merc keyboard to the Teensy's USB Host interface | **Exact breakout model and pin arrangement to confirm against build photos.** |
 | As needed | Insulated hookup wire | Connects the modules | Short, flexible wire is easier to route inside the case. |
 | As needed | Suitable USB cables | Connects the Teensy to the PC and the Merc to the adapter | Check connector types on your actual parts. |
