@@ -17,7 +17,7 @@ Use a soldering iron suitable for electronics, electronics-grade solder, wire cu
 - **PC side:** The Teensy's built-in Micro-USB socket connects to Windows with a normal USB data cable.
 - **Merc side:** The Teensy's separate USB Host connection is wired to the USB-A female breakout. The Merc plugs into this socket.
 
-![Rear of finished adapter showing both USB ports](../image/Merc_adapter_rear.jpg)
+![Rear of finished adapter showing both USB ports](../images/Merc_adapter_rear.jpg)
 
 *The two external ports on the completed adapter.*
 
@@ -29,7 +29,7 @@ Use a soldering iron suitable for electronics, electronics-grade solder, wire cu
 4. Strip only enough insulation to make each joint. Keep loose strands away from neighbouring pins.
 5. If using heat-shrink tubing, put it on the wire before soldering.
 
-![Three printed enclosure parts](../image/Merc_adapter_printed_parts.jpg)
+![Three printed enclosure parts](../images/Merc_adapter_printed_parts.jpg)
 
 *The three enclosure pieces. Detailed fitting instructions belong in Document 3.*
 
@@ -44,7 +44,7 @@ The USB Host wiring carries **VBUS, D-, D+ and GND**. The finished build's USB b
 | Green | D+ |
 | Silver / bare | GND |
 
-![USB-A breakout with four cable conductors](../image/Merc_adapter_usb_wiring.jpg)
+![USB-A breakout with four cable conductors](../images/Merc_adapter_usb_wiring.jpg)
 
 *USB-A breakout in the completed build. These colours describe this particular cable, **not a guarantee for every USB cable**.*
 
@@ -77,15 +77,15 @@ The tested DFRobot DFR0995 LCD uses these Teensy 4.1 signal pins:
 
 Connect one wire at a time. Use a little flux and inspect each joint before moving on. **Do not guess the power supply voltage or connector position.** A different LCD may need different wiring or firmware.
 
-![Coloured wires soldered to LCD connections](../image/Merc_adapter_lcd_wiring.jpg)
+![Coloured wires soldered to LCD connections](../images/Merc_adapter_lcd_wiring.jpg)
 
 *LCD solder connections.*
 
-![Teensy wiring close-up showing pins 1 through 12](../image/Merc_adapter_teensy_pins_1.jpg)
+![Teensy wiring close-up showing pins 1 through 12](../images/Merc_adapter_teensy_pins_1.jpg)
 
 *Teensy wiring, first orientation.*
 
-![Teensy rotated to show pin 13 and 3.3V](../image/Merc_adapter_teensy_pins_2.jpg)
+![Teensy rotated to show pin 13 and 3.3V](../images/Merc_adapter_teensy_pins_2.jpg)
 
 *Teensy wiring, rotated 180 degrees. The photo includes pin 13 and the 3.3V area.*
 
@@ -102,7 +102,7 @@ The tested Core Electronics CE09436 rotary encoder uses:
 
 Solder the three signal wires, inspect them and verify the supply and ground labels before connecting power. A similar incremental rotary encoder with a push button may work, but its pin arrangement, rotation direction or debounce behaviour may differ.
 
-![Underside of rotary encoder showing soldered wires](../image/Merc_adapter_r_encoder_wiring.jpg)
+![Underside of rotary encoder showing soldered wires](../images/Merc_adapter_r_encoder_wiring.jpg)
 
 *Encoder soldering from underneath.*
 
@@ -118,7 +118,7 @@ With **all USB cables disconnected**:
 
 A multimeter in continuity mode is **strongly recommended** for checking for accidental shorts. If you do not have one, proceeding is at your own risk; visual inspection alone cannot detect every wiring problem. If any power connection is uncertain, stop and ask someone experienced to check it.
 
-![Electronics mounted inside the enclosure](../image/Merc_adapter_internal_mounted.jpg)
+![Electronics mounted inside the enclosure](../images/Merc_adapter_internal_mounted.jpg)
 
 *The Teensy, LCD and rotary encoder mounted inside the enclosure before the magnetic cover is closed.*
 
@@ -126,7 +126,7 @@ A multimeter in continuity mode is **strongly recommended** for checking for acc
 
 After the wiring has been checked, follow [04. Firmware Installation](04-FIRMWARE-INSTALLATION.md) to install Arduino IDE, compile and flash the correct firmware variant, and test the adapter.
 
-![Finished adapter with screen and rotary encoder](../image/Merc_adapter_finished.jpg)
+![Finished adapter with screen and rotary encoder](../images/Merc_adapter_finished.jpg)
 
 *Completed LCD and encoder version.*
 
@@ -140,4 +140,4 @@ After the wiring has been checked, follow [04. Firmware Installation](04-FIRMWAR
 - [ ] Whether the photos show all connections clearly enough for a beginner.
 - [ ] Physical wiring and mounting method, including strain relief.
 
-**Image paths:** These Markdown links assume this document lives in `docs/` and the images are in the repository's root `image/` folder. If the document is stored elsewhere, the relative paths must change.
+**Image paths:** These Markdown links assume this document lives in `docs/` and the images are in the repository's root `images/` folder. If the document is stored elsewhere, the relative paths must change.
