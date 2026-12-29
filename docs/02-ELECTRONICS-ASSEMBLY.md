@@ -100,28 +100,7 @@ The USB Host connection requires **VBUS/power, GND, D+ and D-** to be correctly 
 
 **Photo to add:** Components laid out in their intended enclosure positions.
 
-## 6. Solder the LCD connections
-
-1. Find the LCD's **CS** connection and Teensy pin **10**.
-2. Apply a little electronics flux to the joint.
-3. Solder the connecting wire, keeping it clear of neighbouring pins.
-4. Continue with **DC to 8**, **RST to 9**, **BL to 7**, **SCLK to 13** and **MOSI to 11**.
-5. Inspect each joint before moving to the next.
-6. **Do not connect the LCD power wires until its exact supply pins and voltage have been confirmed from the module and completed build.**
-
-**Photo to add:** Finished LCD signal wiring, close enough to read the Teensy pin numbers.
-
-## 7. Solder the rotary encoder connections
-
-1. Connect encoder **S1** to Teensy pin **2**.
-2. Connect **S2** to pin **3**.
-3. Connect **KEY** to pin **4**.
-4. Inspect each joint for loose strands or solder bridges.
-5. Connect supply and ground **only after verifying the module's labels and the completed build wiring**.
-
-**Photo to add:** Encoder wiring at both ends.
-
-## 8. Prepare the USB Host cable and breakout
+## 6. Prepare the USB Host cable and breakout
 
 This is the connection where a wiring error could damage hardware. The final version of this section will include close-up photographs and a verified pin-to-pin table.
 
@@ -136,6 +115,30 @@ This is the connection where a wiring error could damage hardware. The final ver
 **Do not power the adapter if the USB Host power or data wiring is uncertain.** If you cannot verify it, ask someone with electronics experience to check it.
 
 **Photos to add:** Cut cable, identified conductors, breakout connections, Teensy host connection and insulated final assembly.
+
+
+**Keyboard-only build:** Once the USB Host wiring is complete and verified, you can skip Sections 7 and 8. You do not need the LCD or rotary encoder. Continue with the final inspection and then follow the keyboard-only firmware instructions in Document 4.
+
+## 7. Solder the LCD connections (LCD version only)
+
+1. Find the LCD's **CS** connection and Teensy pin **10**.
+2. Apply a little electronics flux to the joint.
+3. Solder the connecting wire, keeping it clear of neighbouring pins.
+4. Continue with **DC to 8**, **RST to 9**, **BL to 7**, **SCLK to 13** and **MOSI to 11**.
+5. Inspect each joint before moving to the next.
+6. **Do not connect the LCD power wires until its exact supply pins and voltage have been confirmed from the module and completed build.**
+
+**Photo to add:** Finished LCD signal wiring, close enough to read the Teensy pin numbers.
+
+## 8. Solder the rotary encoder connections (LCD version only)
+
+1. Connect encoder **S1** to Teensy pin **2**.
+2. Connect **S2** to pin **3**.
+3. Connect **KEY** to pin **4**.
+4. Inspect each joint for loose strands or solder bridges.
+5. Connect supply and ground **only after verifying the module's labels and the completed build wiring**.
+
+**Photo to add:** Encoder wiring at both ends.
 
 ## 9. Inspect the finished electronics
 
