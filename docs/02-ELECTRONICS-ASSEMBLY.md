@@ -45,6 +45,11 @@ The USB Host wiring carries **VBUS, D-, D+ and GND**. The finished build's USB b
 | Silver / bare | GND |
 
 ![USB-A breakout with four cable conductors](../images/Merc_adapter_usb_wiring.jpg)
+![Teensy 4.1 USB Host solder connections](../images/Merc_adapter_teensy_USB.jpg)
+
+*Teensy 4.1 USB Host connections, highlighted to show
+GND, D+, D- and VBUS. Match these connections to the
+USB-A breakout wiring shown above.*
 
 *USB-A breakout in the completed build. These colours describe this particular cable, **not a guarantee for every USB cable**.*
 
