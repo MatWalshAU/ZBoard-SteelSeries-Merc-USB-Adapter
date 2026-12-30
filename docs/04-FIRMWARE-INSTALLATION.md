@@ -46,15 +46,15 @@ You do **not** need the original Z Engine drivers.
 
 *Arduino IDE Preferences with the Teensy Boards Manager URL configured.*
 
-6. Open **Boards Manager** using the board icon on the left.
-7. Search for **Teensy**.
-8. Install the **Teensy** package from PJRC. The tested build used **Teensyduino 1.62.0**.
+5. Open **Boards Manager** using the board icon on the left.
+6. Search for **Teensy**.
+7. Install the **Teensy** package from PJRC. The tested build used **Teensyduino 1.62.0**.
 
 ![Arduino IDE Boards Manager showing Teensy installed](../images/Merc_adapter_Arduino_Teensy_Boards.jpg)
 
 *Teensy board support installed through Arduino IDE Boards Manager.*
 
-9. Wait for installation to finish.
+8. Wait for installation to finish.
 
 **Expected result:** **Teensy 4.1** becomes available in the board selection menu. For Arduino IDE 2, the Teensy support is installed through Boards Manager, not through the older separate installer. See the [PJRC installation instructions](https://www.pjrc.com/teensy/td_download.html).
 
