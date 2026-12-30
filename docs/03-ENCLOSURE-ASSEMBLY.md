@@ -8,6 +8,8 @@ The enclosure consists of a glued angled top and main body, plus a removable mag
 
 ![V7 enclosure printed parts](../images/Merc_adapter_printed_parts.jpg)
 
+*The enclosure consists of three main printed components and two smaller Teensy retaining tabs.*
+
 ## 1. Parts and materials
 
 ### 3D-printed parts
@@ -35,6 +37,8 @@ The top panel is exported **face down** for printing. The bottom cover includes 
 | 4 | Neodymium disc magnets, **5 × 1 mm** | Bottom cover |
 | 4 | Neodymium disc magnets, **4 × 2 mm** | Main body |
 | 1 | Encoder's original retaining nut | Rotary encoder |
+
+*Heat-set inserts are small metal threaded fittings that are installed into plastic using controlled heat. They allow screws to be fitted and removed without damaging the printed plastic.*
 
 ### Other materials and tools
 
