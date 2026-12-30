@@ -70,21 +70,35 @@ If you are building the **keyboard-only adapter**, you can skip the LCD and enco
 
 The tested DFRobot DFR0995 LCD uses these Teensy 4.1 signal pins:
 
-| LCD signal | Teensy pin |
-|---|---|
-| CS | 10 |
-| DC | 8 |
-| RST | 9 |
-| BL | 7 |
-| SCLK / SCK | 13 |
-| MOSI / SDA | 11 |
-| Power and GND | **Confirm against the actual module and working build** |
+### LCD Wiring (DFRobot DFR0995)
 
-Connect one wire at a time. Use a little flux and inspect each joint before moving on. **Do not guess the power supply voltage or connector position.** A different LCD may need different wiring or firmware.
+The LCD has eight connection pins labelled directly on its circuit board.
 
-![Coloured wires soldered to LCD connections](../images/Merc_adapter_lcd_wiring.jpg)
+The table below uses the names printed on the LCD so you can
+identify each connection easily.
 
-*LCD solder connections.*
+| Printed LCD Pin | Firmware Name | Teensy 4.1 Connection |
+|---|---|---|
+| VCC | Power | 3.3V* |
+| GND | Ground | GND |
+| SCLK | SCLK | Pin 13 |
+| MOSI | MOSI | Pin 11 |
+| CS | CS | Pin 10 |
+| RES | RST | Pin 9 |
+| DC | DC | Pin 8 |
+| BLK | BL | Pin 7 |
+
+**Note:** Some names differ slightly from those used in the firmware:
+
+- **RES** means Reset (`RST` in the firmware).
+- **BLK** means Backlight (`BL` in the firmware).
+
+*The VCC connection assumes your completed DFR0995 build uses
+the Teensy's 3.3V supply. Confirm this before applying power.*
+
+![LCD wiring showing the labelled connections](../images/Merc_adapter_lcd_wiring.jpg)
+
+*LCD wiring in the completed adapter.*
 
 ![Teensy wiring close-up showing pins 1 through 12](../images/Merc_adapter_teensy_pins_1.jpg)
 
