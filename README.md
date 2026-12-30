@@ -158,6 +158,20 @@ _Internal assembly with Teensy, display, encoder and USB-A breakout._
 
 Do not connect or rewire components while powered.
 
+### Step-by-Step Build Guides
+
+Beginner-friendly illustrated instructions are now available
+for building the Merc USB Adapter.
+
+The guides cover purchasing components, electronics assembly,
+3D printing the enclosure, and installing the firmware.
+
+**[View the Build Guides](docs/README.md)**
+
+These instructions are available for community review.
+Feedback and suggestions are welcome, particularly from
+anyone attempting their first build.
+
 ## Testing and Known Limitations
 
 Hardware tests have covered the 34 gaming-pad keys, regular keyboard passthrough, duplicate keys, modifier handling, lock LEDs, seven media controls, USB reconnect and held-key cleanup. The LCD/encoder variant has additionally been tested for menu navigation, profile inheritance, remapping across both HID collections, modifier combinations, invalid-profile rejection and scrolling.
