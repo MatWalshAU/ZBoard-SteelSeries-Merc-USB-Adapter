@@ -92,7 +92,9 @@ The same successful compilation also used these libraries from the Teensy 1.62.0
 
 These are compilation dependencies, not necessarily features you need to configure or use directly.
 
-*Screenshot to add: Library Manager with one of the Adafruit libraries and version selector.*
+![Arduino IDE Boards Manager showing Teensy installed](../images/Merc_adapter_Arduino_Libraries.jpg)
+
+*Library Manager with one of the Adafruit libraries and version selector.*
 
 ## 5. Download and extract the firmware
 
@@ -115,22 +117,18 @@ Each sketch has a **flat folder structure**. All `.ino`, `.h` and `.cpp` source 
 
 ```text
 firmware/
-  Merc_Keyboard_Adapter/
-    Merc_Keyboard_Adapter.ino
-    [any accompanying source files]
-  Merc_Adapter_LCD_Encoder/
-    Merc_Adapter_LCD_Encoder.ino
-    DisplayMenu.h
-    DisplayMenu.cpp
-    ProfileManager.h
-    ProfileManager.cpp
-    Profiles.h
-    [other accompanying source files]
+├── Merc_Keyboard_Adapter/
+│   └── Merc_Keyboard_Adapter.ino
+└── Merc_Adapter_LCD_Encoder/
+    ├── Merc_Adapter_LCD_Encoder.ino
+    ├── DisplayMenu.h
+    ├── DisplayMenu.cpp
+    ├── ProfileManager.h
+    ├── ProfileManager.cpp
+    └── Profiles.h
 ```
 
 The bracketed lines are explanatory placeholders, not filenames. **Keep every file included in the downloaded sketch folder.**
-
-*Screenshot to add: Both firmware variant folders and the contents of the LCD sketch folder.*
 
 ## 6. Open the sketch
 
@@ -160,7 +158,9 @@ These settings were confirmed from the successful LCD/encoder compilation output
 
 Do not change the optimisation setting to **Fastest** or **Faster with LTO** for the initial build. **Faster** is the known-working setting.
 
-*Screenshot to add: Tools menu showing Teensy 4.1, USB Type, CPU Speed, Optimize and Keyboard Layout.*
+![Arduino IDE Boards Manager showing Teensy installed](../images/Merc_adapter_Arduino_Teensy_Settings.jpg)
+
+*Tools menu showing Teensy 4.1, USB Type, CPU Speed, Optimize and Keyboard Layout.*
 
 ## 8. Connect the Teensy and verify compilation
 
@@ -181,7 +181,9 @@ No key .pem file found, skipping .ehex encryption
 
 **This is normal** for this build. A secure Teensy encryption key is not required.
 
-*Screenshot to add: Successful Verify result.*
+![Arduino IDE Boards Manager showing Teensy installed](../images/Merc_adapter_Arduino_Verify.jpg)
+
+*Successful Verify result.*
 
 ## 9. Upload the firmware
 
@@ -195,7 +197,9 @@ No key .pem file found, skipping .ehex encryption
 
 **Do not disconnect the Teensy during upload.**
 
-*Screenshot to add: Successful Teensy Loader/upload result.*
+![Arduino IDE Boards Manager showing Teensy installed](../images/Merc_adapter_Arduino_Upload.jpg)
+
+*Successful Firmware Upload.*
 
 ## 10. First functional checks
 
@@ -234,11 +238,3 @@ Do not change wiring while powered. You do not need to disable Windows security 
 - Keep a copy of the downloaded release archive so you can restore the published firmware later.
 - Return to [02. Electronics Assembly](02-ELECTRONICS-ASSEMBLY.md) for wiring reference.
 
----
-
-## Draft publication checklist
-
-- [ ] Add genuine Arduino IDE screenshots at the indicated locations.
-- [ ] Confirm the exact source file inventory against the published v1.2 ZIP.
-- [ ] Test the instructions on a clean Windows installation if possible.
-- [ ] Check that the relative links work after uploading this file to `docs/`.
