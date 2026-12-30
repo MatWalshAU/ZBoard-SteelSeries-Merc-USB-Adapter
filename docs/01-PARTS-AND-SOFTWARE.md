@@ -1,7 +1,6 @@
 # 01. Parts, Tools and Software
 
 **Merc USB Adapter: Beginner Build Guide**  
-**Draft for review**
 
 This is the shopping and preparation checklist for building the Merc USB adapter for modern Windows systems without the original Z Engine driver. It covers the full version with the LCD and rotary encoder. A simpler keyboard-only firmware variant is also available.
 
@@ -10,9 +9,9 @@ This is the shopping and preparation checklist for building the Merc USB adapter
 | Qty | Part | Purpose | Notes |
 |---|---|---|---|
 | 1 | **Teensy 4.1** development board | Runs the adapter firmware | The version **without Ethernet/network hardware** is suitable; no network connection is required. Other boards would require firmware and wiring changes. |
-| 1 | **DFRobot DFR0995** 1.47-inch LCD module, or a compatible alternative | Displays status and profile menus | This is the model used in the project, **not the only possible display**. An alternative needs compatible interface, controller, voltage, resolution and firmware support; it may require code or wiring changes. |
-| 1 | **Core Electronics CE09436** rotary encoder module, or a similar encoder | Navigates the LCD menus | A comparable incremental quadrature encoder **with push-button** should be suitable if its electrical connections and signal levels match. Pinout, direction or debounce behaviour may require adjustment. |
-| 1 | **USB-A female breakout / socket** | Connects the Merc keyboard to the Teensy's USB Host interface | **Exact breakout model and pin arrangement to confirm against build photos.** |
+| 1 | **Core Electronics CE09241 USB-A female breakout** | Connects the Merc keyboard to the Teensy's USB Host interface | **Exact breakout model and pin arrangement to confirm against build photos.** |
+| 1 | **LCD VERSION - DFRobot DFR0995** 1.47-inch LCD module, or a compatible alternative | Displays status and profile menus | This is the model used in the project, **not the only possible display**. An alternative needs compatible interface, controller, voltage, resolution and firmware support; it may require code or wiring changes. |
+| 1 | **LCD VERSION - Core Electronics CE09436** rotary encoder module, or a similar encoder | Navigates the LCD menus | A comparable incremental quadrature encoder **with push-button** should be suitable if its electrical connections and signal levels match. Pinout, direction or debounce behaviour may require adjustment. |
 | As needed | Insulated hookup wire | Connects the modules | Short, flexible wire is easier to route inside the case. |
 | 1 | **USB-A to Micro-USB data cable** | Connects the Teensy 4.1 to the PC | Teensy 4.1 uses Micro-USB. Use a data-capable cable, not a charge-only cable. If using a different board, check its connector. |
 | 1 | **Spare USB cable to cut and prepare** | Wires the Teensy USB Host connection to the USB-A female breakout | Choose a cable with suitable conductors for USB power, ground and data; cut one end for wiring. Verify conductors rather than relying on wire colours. This cable is separate from the PC connection cable. |
@@ -108,7 +107,3 @@ Download the published source from the [v1.2 release](https://github.com/MatWals
 2. **02. Electronics Assembly**: Wire and solder the adapter.
 3. **03. Enclosure Assembly**: Print and assemble the case.
 4. **04. Firmware Installation**: Install Arduino IDE and Teensy support, compile, upload and test the firmware.
-
----
-
-**Draft review checklist:** Confirm the USB-A breakout type, physical mounting method, wire/connector requirements, enclosure magnets and hardware, and exact Arduino libraries before publication.
