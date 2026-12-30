@@ -9,7 +9,7 @@ This is the shopping and preparation checklist for building the Merc USB adapter
 | Qty | Part | Purpose | Notes |
 |---|---|---|---|
 | 1 | **Teensy 4.1** development board | Runs the adapter firmware | The version **without Ethernet/network hardware** is suitable; no network connection is required. Other boards would require firmware and wiring changes. |
-| 1 | **Core Electronics CE09241 USB-A female breakout** | Connects the Merc keyboard to the Teensy's USB Host interface | **Exact breakout model and pin arrangement to confirm against build photos.** |
+| 1 | **Core Electronics CE09241 USB-A female breakout** | Connects the Merc keyboard to the Teensy's USB Host interface | **The Core Electronics CE09241 is the model used in the tested build. A similar USB-A female breakout may be used, provided its pinout, mounting arrangement and electrical connections are compatible. Check the VBUS, D-, D+ and GND connections before soldering.** |
 | 1 | **LCD VERSION - DFRobot DFR0995** 1.47-inch LCD module, or a compatible alternative | Displays status and profile menus | This is the model used in the project, **not the only possible display**. An alternative needs compatible interface, controller, voltage, resolution and firmware support; it may require code or wiring changes. |
 | 1 | **LCD VERSION - Core Electronics CE09436** rotary encoder module, or a similar encoder | Navigates the LCD menus | A comparable incremental quadrature encoder **with push-button** should be suitable if its electrical connections and signal levels match. Pinout, direction or debounce behaviour may require adjustment. |
 | As needed | Insulated hookup wire | Connects the modules | Short, flexible wire is easier to route inside the case. |
@@ -20,7 +20,7 @@ This is the shopping and preparation checklist for building the Merc USB adapter
 
 **Before ordering:** The Teensy 4.1's USB Host connection is separate from its normal USB connection to the PC. The host breakout must be wired to the correct host pads/pins. Do not connect it to arbitrary USB or power pins.
 
-### Small assembly items to confirm
+### Additional Assembly Materials
 
 The final quantity and type depend on how the board is physically assembled:
 
@@ -28,8 +28,6 @@ The final quantity and type depend on how the board is physically assembled:
 - Heat-shrink tubing or other insulation for exposed joints.
 - Cable ties or other wire management, if needed.
 - Any mounting hardware used in the enclosure.
-
-These details will be finalised against photographs of the completed adapter rather than guessed.
 
 ## 2. Soldering materials
 
@@ -68,7 +66,32 @@ The enclosure is optional for bench testing but recommended for a finished adapt
 - The tested design was prepared for **PETG** printing.
 - The enclosure uses a removable magnetic bottom cover and printed retaining parts.
 
-**To confirm before final publication:** magnet size and quantity, exact printed part names, any required fasteners, and recommended print settings. These will be covered in **03. Enclosure Assembly**.
+### Enclosure Hardware and Fasteners
+
+The V7 enclosure requires the following additional components:
+
+| Quantity | Component | Purpose |
+|---|---|---|
+| 2 | M2 × 5 mm screws | LCD mounting |
+| 2 | M2 heat-set inserts, 3.5 mm OD × 3 mm long | LCD mounting |
+| 2 | M2.5 × 7 mm screws | Teensy retaining tabs |
+| 2 | M2.5 heat-set inserts, 3.5 mm OD × 3 mm long | Teensy retaining tabs |
+| 2 | M3 screws, length selected to suit PCB thickness | USB-A breakout mounting |
+| 2 | M3 heat-set inserts, 4 mm OD × 4 mm long | USB-A breakout mounting |
+| 4 | Neodymium disc magnets, 5 × 1 mm | Bottom cover |
+| 4 | Neodymium disc magnets, 4 × 2 mm | Main enclosure body |
+| 1 | Original rotary encoder retaining nut | Encoder mounting |
+
+**Important:** Heat-set inserts vary between manufacturers.
+Check their dimensions against the printed enclosure before
+installation.
+
+The M3 screw length must be selected to suit the actual USB-A
+breakout PCB and insert depth. Do not use screws that bottom
+out or damage the printed mounting posts.
+
+See [03. Enclosure Assembly](03-ENCLOSURE-ASSEMBLY.md)
+for installation instructions.
 
 If you do not own a 3D printer, a local printing service or someone in the community may be able to print the STL files.
 
