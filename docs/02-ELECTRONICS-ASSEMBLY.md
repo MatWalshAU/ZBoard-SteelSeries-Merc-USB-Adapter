@@ -112,6 +112,8 @@ In the completed adapter, the LCD and rotary encoder share their power and groun
 
 Make sure these joints are properly soldered and insulated. The 3.3V and GND connections must never touch each other.
 
+#### Connecting the LCD
+
 1. Find each label on the LCD module.
 2. Connect the corresponding wire to the Teensy pin shown in the table.
 3. Apply a little flux and solder one connection at a time.
@@ -139,7 +141,7 @@ The tested Core Electronics CE09436 rotary encoder uses the following connection
 1. Identify the encoder module's signal, power and ground labels.
 2. Connect S1 to pin 2, S2 to pin 3 and KEY to pin 4.
 3. Join the encoder's supply wire with the LCD VCC wire at the Teensy's **3.3V** connection, as in the completed build.
-4. Connect encoder GND to Teensy GND.
+4. Join the encoder GND wire with the LCD GND wire and solder both to the Teensy's GND connection.
 5. Inspect each solder joint and make sure no wires are loose or touching neighbouring connections.
 
 ![Underside of rotary encoder showing soldered connections](../images/Merc_adapter_r_encoder_wiring.jpg)
@@ -184,12 +186,3 @@ Once the electronics have been checked, follow [04. Firmware Installation](04-FI
 ![Completed Merc USB adapter with LCD and encoder](../images/Merc_adapter_finished.jpg)
 
 *Completed LCD and rotary encoder version.*
-
----
-
-## Final publication checks
-
-- [ ] Confirm the annotated USB Host photograph is readable at GitHub's normal display size.
-- [ ] Confirm the physical ground connections are clearly visible or add a close-up.
-- [ ] Confirm the wiring photos and captions match the finished working build.
-- [ ] Confirm that the relative image links render from the `docs/` directory.
