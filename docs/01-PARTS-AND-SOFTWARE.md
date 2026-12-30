@@ -90,8 +90,7 @@ The M3 screw length must be selected to suit the actual USB-A
 breakout PCB and insert depth. Do not use screws that bottom
 out or damage the printed mounting posts.
 
-See [03. Enclosure Assembly](03-ENCLOSURE-ASSEMBLY.md)
-for installation instructions.
+See [03. Enclosure Assembly](03-ENCLOSURE-ASSEMBLY.md) for installation instructions.
 
 If you do not own a 3D printer, a local printing service or someone in the community may be able to print the STL files.
 
@@ -105,7 +104,7 @@ If you do not own a 3D printer, a local printing service or someone in the commu
 | **OpenSCAD** | Editing the enclosure design, only if desired | [OpenSCAD](https://openscad.org/) |
 | **Slicer software** | Preparing STL files for a 3D printer, only if printing yourself | Use the slicer appropriate to your printer. |
 
-**Required Arduino libraries:** The LCD/encoder firmware uses the Teensy USB Host library and display-related libraries. The exact library names, installation methods and tested versions will be listed and verified in **04. Firmware Installation** before the guide is published. Do not guess library names from similarly named packages.
+**Required Arduino libraries:** The LCD/encoder firmware uses the Teensy USB Host library and display-related libraries. The exact library names, installation methods and tested versions will be listed in [04. Firmware Installation](04-FIRMWARE-INSTALLATION.md)
 
 ### Firmware choices
 
