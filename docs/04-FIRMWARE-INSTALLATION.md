@@ -28,7 +28,7 @@ You do **not** need the original Z Engine drivers.
 
 ![Arduino IDE 2 main window](../images/Merc_adapter_Arduino_IDE.jpg)
 
-*Arduino IDE 2 main window after installation.*
+*Arduino IDE 2 main window after installation.(shows editor with project already open)*
 
 ## 3. Install Teensy board support
 
