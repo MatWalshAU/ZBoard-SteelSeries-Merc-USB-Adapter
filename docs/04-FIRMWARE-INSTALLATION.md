@@ -92,7 +92,7 @@ The same successful compilation also used these libraries from the Teensy 1.62.0
 
 These are compilation dependencies, not necessarily features you need to configure or use directly.
 
-![Arduino IDE Boards Manager showing Teensy installed](../images/Merc_adapter_Arduino_Libraries.jpg)
+![Arduino IDE Library Manager with Adafruit libraries](../images/Merc_adapter_Arduino_Libraries.jpg)
 
 *Library Manager with one of the Adafruit libraries and version selector.*
 
@@ -158,7 +158,7 @@ These settings were confirmed from the successful LCD/encoder compilation output
 
 Do not change the optimisation setting to **Fastest** or **Faster with LTO** for the initial build. **Faster** is the known-working setting.
 
-![Arduino IDE Boards Manager showing Teensy installed](../images/Merc_adapter_Arduino_Teensy_Settings.jpg)
+![Arduino IDE tools menu showing board settings](../images/Merc_adapter_Arduino_Teensy_Settings.jpg)
 
 *Tools menu showing Teensy 4.1, USB Type, CPU Speed, Optimize and Keyboard Layout.*
 
@@ -181,7 +181,7 @@ No key .pem file found, skipping .ehex encryption
 
 **This is normal** for this build. A secure Teensy encryption key is not required.
 
-![Arduino IDE Boards Manager showing Teensy installed](../images/Merc_adapter_Arduino_Verify.jpg)
+![Arduino IDE Verify code](../images/Merc_adapter_Arduino_Verify.jpg)
 
 *Successful Verify result.*
 
@@ -197,7 +197,7 @@ No key .pem file found, skipping .ehex encryption
 
 **Do not disconnect the Teensy during upload.**
 
-![Arduino IDE Boards Manager showing Teensy installed](../images/Merc_adapter_Arduino_Upload.jpg)
+![Arduino IDE build and upload](../images/Merc_adapter_Arduino_Upload.jpg)
 
 *Successful Firmware Upload.*
 
