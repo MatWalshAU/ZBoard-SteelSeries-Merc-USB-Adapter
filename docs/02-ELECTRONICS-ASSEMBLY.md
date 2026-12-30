@@ -1,162 +1,195 @@
 # 02. Electronics Assembly
 
-**Merc USB Adapter | Beginner build guide | Draft for review**
+**Merc USB Adapter | Beginner Build Guide**
 
-This guide shows how to assemble the USB adapter. The **USB Host connection comes first**, because it is the only additional wiring needed for the keyboard-only version. The LCD and rotary encoder are optional additions for the full version.
+This guide covers the electronics assembly for the Merc USB adapter. The **USB Host connection is first**, because it is the only additional wiring needed for the keyboard-only version. The LCD and rotary encoder are optional for the full version.
 
-> **Before powering anything:** Check all wiring carefully. Incorrect power or USB connections can damage the Teensy or connected equipment. A multimeter is recommended, but not required if you choose to proceed at your own risk. Never power a build with an uncertain connection or visible short.
+> **Before applying power:** Incorrect wiring can damage the Teensy, keyboard, display or computer. Carefully inspect every connection. A multimeter is strongly recommended, but if you proceed without one, you do so at your own risk. **Never power an assembly with a suspected short or an uncertain power connection.**
 
 ## 1. Parts and preparation
 
-See [01. Parts, Tools and Software](01-PARTS-AND-SOFTWARE.md). You will need a Teensy 4.1, USB-A female breakout, spare USB cable to cut, and a separate Micro-USB **data** cable for the PC. The full build also uses the DFRobot DFR0995 LCD and Core Electronics CE09436 encoder (or appropriately compatible alternatives).
+See [01. Parts, Tools and Software](01-PARTS-AND-SOFTWARE.md).
 
-Use a soldering iron suitable for electronics, electronics-grade solder, wire cutters, and **additional electronics-grade flux**. Even if your solder has flux inside it, applying a little separate no-clean flux usually makes soldering quicker and easier. Never use plumbing or acid flux. Work with ventilation and disconnect power before soldering.
+For either version, you need:
+
+- Teensy 4.1
+- USB-A female breakout
+- Spare USB cable to cut and wire to the USB Host connection
+- Separate USB-A to Micro-USB **data** cable to connect the Teensy to the PC
+- Insulated wire, solder, soldering iron, wire cutters and strippers
+- **Additional electronics-grade flux**, preferably no-clean
+
+For the full LCD version, you also need:
+
+- DFRobot DFR0995 LCD (or a suitably compatible alternative)
+- Core Electronics CE09436 rotary encoder with push-button (or a suitably compatible alternative)
+
+### A soldering tip worth following
+
+**Use a small amount of additional electronics-grade flux on each joint, even if your solder contains flux.** It helps the solder flow and usually makes soldering quicker and easier, especially for beginners. A flux pen or syringe works well. **Never use plumbing or acid-based flux.** Work in a ventilated area, keep the hot iron in its stand, and disconnect all USB power before making or changing connections.
 
 ## 2. Understand the two USB connections
 
-- **PC side:** The Teensy's built-in Micro-USB socket connects to Windows with a normal USB data cable.
-- **Merc side:** The Teensy's separate USB Host connection is wired to the USB-A female breakout. The Merc plugs into this socket.
+- **PC side:** The Teensy's built-in **Micro-USB socket** connects to the PC using a normal USB data cable.
+- **Merc side:** The Teensy's separate **USB Host** connection is wired to the USB-A female breakout, into which the Merc plugs.
 
-![Rear of finished adapter showing both USB ports](../images/Merc_adapter_rear.jpg)
+![Rear of the completed adapter showing both USB ports](../images/Merc_adapter_rear.jpg)
 
-*The two external ports on the completed adapter.*
+*Rear of the finished adapter showing the two external USB connections.*
 
 ## 3. Prepare the wiring
 
-1. Lay out the Teensy and USB breakout. For the LCD version, also lay out the screen and encoder.
-2. Check the printed labels on each module. Similar-looking replacements can have different pinouts.
-3. Cut wires long enough to fit the enclosure without strain.
-4. Strip only enough insulation to make each joint. Keep loose strands away from neighbouring pins.
-5. If using heat-shrink tubing, put it on the wire before soldering.
-
-![Three printed enclosure parts](../images/Merc_adapter_printed_parts.jpg)
-
-*The three enclosure pieces. Detailed fitting instructions belong in Document 3.*
+1. Lay out the Teensy and USB-A breakout. For the LCD version, also lay out the screen and rotary encoder.
+2. Check the labels printed on each board. Similar-looking modules may have different pin arrangements.
+3. Cut connecting wires long enough to reach comfortably without being stretched inside the enclosure.
+4. Strip only enough insulation to make each solder joint. Keep loose strands away from neighbouring connections.
+5. If using heat-shrink tubing, slide it onto the wire **before** soldering.
 
 ## 4. First soldering task: USB Host cable and breakout
 
-The USB Host wiring carries **VBUS, D-, D+ and GND**. The finished build's USB breakout uses these wire colours:
+The USB Host connection needs four electrical connections: **VBUS, D-, D+ and GND**.
 
-| Wire seen in this build | USB connection |
+The cable used in this completed build has the following colours:
+
+| Cable colour in this build | USB connection |
 |---|---|
 | Red | VBUS / USB power |
 | White | D- |
 | Green | D+ |
 | Silver / bare | GND |
 
-![USB-A breakout with four cable conductors](../images/Merc_adapter_usb_wiring.jpg)
-![Teensy 4.1 USB Host solder connections](../images/Merc_adapter_teensy_USB.jpg)
+**Important:** These colours describe this particular cable. Do not assume every USB cable uses identical colours. Verify your own cable's connections, ideally with a multimeter in continuity mode.
 
-*Teensy 4.1 USB Host connections, highlighted to show
-GND, D+, D- and VBUS. Match these connections to the
-USB-A breakout wiring shown above.*
+![USB-A breakout with four wires connected](../images/Merc_adapter_usb_wiring.jpg)
 
-*USB-A breakout in the completed build. These colours describe this particular cable, **not a guarantee for every USB cable**.*
+*USB-A breakout showing the red VBUS, white D-, green D+ and silver GND conductors.*
 
-1. Take the **spare USB cable**, not the one reserved for the PC connection.
-2. Cut and carefully strip the end intended for the adapter's USB Host wiring.
-3. Identify VBUS, D-, D+ and GND. **Do not rely on colour alone**. Check the cable or use a continuity meter if available.
-4. Verify the Teensy 4.1 **USB Host** connection points and the breakout's actual labels before soldering. These are **not** the Teensy's normal Micro-USB connections.
-5. Apply a little electronics-grade flux, solder each conductor to its verified connection and inspect for loose strands or solder bridges.
-6. Insulate and secure the cable so it cannot pull on the solder joints.
+![Annotated Teensy 4.1 USB Host connections](../images/Merc_adapter_teensy_USB.jpg)
 
-**Still to verify before publication:** Exact Teensy USB Host pad-to-breakout wiring and the physical cable termination. Do not treat this draft as a complete pin-to-pin power wiring reference.
+*Teensy USB Host connection area. The first of the five highlighted positions is **unused**. The remaining four are labelled **GND, D+, D- and VBUS**. Follow the labels and orientation in the photograph, not an assumed left-to-right order.*
+
+### Steps
+
+1. Take the **spare USB cable** intended for the Merc-side connection, not the Micro-USB cable reserved for the PC.
+2. Cut and carefully strip the end you intend to wire to the adapter.
+3. Identify the conductors for VBUS, D-, D+ and GND. Do not rely on wire colour alone.
+4. Compare the USB-A breakout photograph with the annotated Teensy USB Host photograph. Identify the matching signal labels on both ends.
+5. **Leave the first highlighted Teensy position unconnected.** Connect only the four labelled USB Host signals to their matching breakout signals.
+6. Apply a little electronics-grade flux and solder one wire at a time.
+7. Check for solder bridges, loose strands and wires touching neighbouring pads.
+8. Insulate and secure the cable so that movement cannot pull on the solder joints.
+
+**Do not power the adapter until you are confident the USB Host power and ground connections are correct.** The annotated photograph is the wiring reference for this particular build; if your Teensy or breakout differs, check its actual pinout before soldering.
 
 ### Keyboard-only build
 
-If you are building the **keyboard-only adapter**, you can skip the LCD and encoder sections below. Continue to **Section 7: Final inspection**, then use the keyboard-only firmware instructions in Document 4.
+If you are building the **keyboard-only version**, the USB Host connection is the only additional hardware wiring required. **Skip Sections 5 and 6**, continue with **Section 7: Final inspection**, and use the keyboard-only firmware instructions in Document 4.
 
 ## 5. LCD wiring (full version only)
 
-The tested DFRobot DFR0995 LCD uses these Teensy 4.1 signal pins:
+The DFRobot DFR0995 used in this project has eight pins labelled on the circuit board. The table uses those **printed labels**, with the corresponding firmware names where they differ.
 
-### LCD Wiring (DFRobot DFR0995)
-
-The LCD has eight connection pins labelled directly on its circuit board.
-
-The table below uses the names printed on the LCD so you can
-identify each connection easily.
-
-| Printed LCD Pin | Firmware Name | Teensy 4.1 Connection |
+| Printed LCD pin | Firmware name | Teensy 4.1 connection |
 |---|---|---|
-| VCC | Power | 3.3V* |
-| GND | Ground | GND |
-| SCLK | SCLK | Pin 13 |
-| MOSI | MOSI | Pin 11 |
-| CS | CS | Pin 10 |
-| RES | RST | Pin 9 |
-| DC | DC | Pin 8 |
-| BLK | BL | Pin 7 |
+| VCC | Power | **3.3V** |
+| GND | Ground | **GND** |
+| SCLK | SCLK | Pin **13** |
+| MOSI | MOSI | Pin **11** |
+| CS | CS | Pin **10** |
+| RES | RST | Pin **9** |
+| DC | DC | Pin **8** |
+| BLK | BL | Pin **7** |
 
-**Note:** Some names differ slightly from those used in the firmware:
+- **RES** is the reset connection (`RST` in the firmware).
+- **BLK** is the backlight connection (`BL` in the firmware).
 
-- **RES** means Reset (`RST` in the firmware).
-- **BLK** means Backlight (`BL` in the firmware).
+### Shared power and ground connections
 
-*The VCC connection assumes your completed DFR0995 build uses
-the Teensy's 3.3V supply. Confirm this before applying power.*
+In the completed adapter, the LCD and rotary encoder share their power and ground connections.
 
-![LCD wiring showing the labelled connections](../images/Merc_adapter_lcd_wiring.jpg)
+- Join both VCC/supply wires and solder them together to the Teensy's 3.3V connection.
+- Join both GND wires and solder them together to the Teensy's GND connection.
 
-*LCD wiring in the completed adapter.*
+Make sure these joints are properly soldered and insulated. The 3.3V and GND connections must never touch each other.
 
-![Teensy wiring close-up showing pins 1 through 12](../images/Merc_adapter_teensy_pins_1.jpg)
+1. Find each label on the LCD module.
+2. Connect the corresponding wire to the Teensy pin shown in the table.
+3. Apply a little flux and solder one connection at a time.
+4. Inspect each joint before moving to the next.
+5. Connect LCD VCC to the shared **3.3V** supply connection and GND to the Teensy ground connection.
 
-*Teensy wiring, first orientation.*
+![LCD module with soldered coloured wires](../images/Merc_adapter_lcd_wiring.jpg)
 
-![Teensy rotated to show pin 13 and 3.3V](../images/Merc_adapter_teensy_pins_2.jpg)
+*LCD wiring on the completed adapter. Use the printed pin labels as your primary reference.*
 
-*Teensy wiring, rotated 180 degrees. The photo includes pin 13 and the 3.3V area.*
+**Alternative displays:** The DFR0995 is the model used here, not the only display that might work. Other modules may need different wiring, supply voltage, controller settings or firmware changes. Beginners are encouraged to use the documented model.
 
 ## 6. Rotary encoder wiring (full version only)
 
-The tested Core Electronics CE09436 rotary encoder uses:
+The tested Core Electronics CE09436 rotary encoder uses the following connections:
 
-| Encoder signal | Teensy pin |
+| Encoder signal | Teensy 4.1 connection |
 |---|---|
-| S1 | 2 |
-| S2 | 3 |
-| KEY / push button | 4 |
-| Supply and GND | **Confirm against actual module and working build; 3.3V logic** |
+| S1 | Pin **2** |
+| S2 | Pin **3** |
+| KEY / push button | Pin **4** |
+| Supply | **3.3V**, shared with LCD VCC |
+| GND | **GND** |
 
-Solder the three signal wires, inspect them and verify the supply and ground labels before connecting power. A similar incremental rotary encoder with a push button may work, but its pin arrangement, rotation direction or debounce behaviour may differ.
+1. Identify the encoder module's signal, power and ground labels.
+2. Connect S1 to pin 2, S2 to pin 3 and KEY to pin 4.
+3. Join the encoder's supply wire with the LCD VCC wire at the Teensy's **3.3V** connection, as in the completed build.
+4. Connect encoder GND to Teensy GND.
+5. Inspect each solder joint and make sure no wires are loose or touching neighbouring connections.
 
-![Underside of rotary encoder showing soldered wires](../images/Merc_adapter_r_encoder_wiring.jpg)
+![Underside of rotary encoder showing soldered connections](../images/Merc_adapter_r_encoder_wiring.jpg)
 
-*Encoder soldering from underneath.*
+*Underside of the rotary encoder in the completed build.*
+
+**Alternative encoders:** A similar incremental quadrature encoder with a push-button may work, but check its pinout and signal voltage. Direction and button behaviour may need adjustment.
 
 ## 7. Final inspection
 
 With **all USB cables disconnected**:
 
-- Check each connection against the pin tables and close-up photographs.
-- Look for solder bridges, loose wire strands and bare copper touching other pins.
-- Make sure cables cannot be pulled out or pinched by the enclosure.
-- Verify **power and ground** on the LCD, encoder and USB Host connection before connecting power.
-- Confirm that the Merc USB Host socket and PC Micro-USB connection have not been confused.
+- Check every wire against the tables and photographs.
+- Look for solder bridges, stray wire strands and exposed copper touching other connections.
+- Check that the USB Host's VBUS, D-, D+ and GND wires are correctly matched and the unused position is left empty.
+- For the LCD version, check that both module supply wires share the **Teensy 3.3V** connection, and that both modules have ground connections.
+- Check that cables will not be pulled tight or pinched during enclosure assembly.
+- Confirm the PC-side Micro-USB and Merc-side USB Host connections have not been confused.
 
-A multimeter in continuity mode is **strongly recommended** for checking for accidental shorts. If you do not have one, proceeding is at your own risk; visual inspection alone cannot detect every wiring problem. If any power connection is uncertain, stop and ask someone experienced to check it.
+A multimeter in continuity mode is **strongly recommended** for checking connections and accidental shorts before applying power. If you do not have one, proceeding is at your own risk. A visual inspection cannot detect every wiring problem. **If you suspect a short or are unsure about a power connection, do not plug the adapter in.**
+
+### Final Teensy wiring reference
+
+These two photographs show the completed Teensy wiring from different orientations. They are useful for checking **all** the connections, not just the LCD.
+
+![Teensy wiring close-up showing pins 1 through 12](../images/Merc_adapter_teensy_pins_1.jpg)
+
+*Teensy wiring, first orientation, showing the side with pins 1 through 12.*
+
+![Teensy wiring close-up rotated 180 degrees](../images/Merc_adapter_teensy_pins_2.jpg)
+
+*Teensy rotated 180 degrees, showing connections around pin 13 and the 3.3V supply.*
 
 ![Electronics mounted inside the enclosure](../images/Merc_adapter_internal_mounted.jpg)
 
-*The Teensy, LCD and rotary encoder mounted inside the enclosure before the magnetic cover is closed.*
+*The Teensy, LCD and rotary encoder mounted inside the enclosure before closing the magnetic cover. The enclosure assembly is covered in Document 3.*
 
 ## 8. What comes next
 
-After the wiring has been checked, follow [04. Firmware Installation](04-FIRMWARE-INSTALLATION.md) to install Arduino IDE, compile and flash the correct firmware variant, and test the adapter.
+Once the electronics have been checked, follow [04. Firmware Installation](04-FIRMWARE-INSTALLATION.md) to install Arduino IDE and Teensy support, compile and upload the correct firmware variant, and test the adapter.
 
-![Finished adapter with screen and rotary encoder](../images/Merc_adapter_finished.jpg)
+![Completed Merc USB adapter with LCD and encoder](../images/Merc_adapter_finished.jpg)
 
-*Completed LCD and encoder version.*
+*Completed LCD and rotary encoder version.*
 
 ---
 
-## Items to confirm before publishing this guide
+## Final publication checks
 
-- [ ] Exact USB Host pad/pin connections and cable termination at the Teensy.
-- [ ] LCD power and ground connections and supply voltage.
-- [ ] Encoder power and ground connections.
-- [ ] Whether the photos show all connections clearly enough for a beginner.
-- [ ] Physical wiring and mounting method, including strain relief.
-
-**Image paths:** These Markdown links assume this document lives in `docs/` and the images are in the repository's root `images/` folder. If the document is stored elsewhere, the relative paths must change.
+- [ ] Confirm the annotated USB Host photograph is readable at GitHub's normal display size.
+- [ ] Confirm the physical ground connections are clearly visible or add a close-up.
+- [ ] Confirm the wiring photos and captions match the finished working build.
+- [ ] Confirm that the relative image links render from the `docs/` directory.
